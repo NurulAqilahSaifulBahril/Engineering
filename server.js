@@ -34,11 +34,14 @@ const auth = createAuth({ store, omRead, env: ENV, version: RELEASE });
 const COOKIE = 'om_session';
 const cookieOf = req => { const m = (req.headers.cookie || '').match(/(?:^|;\s*)om_session=([^;]+)/); return m ? decodeURIComponent(m[1]) : ''; };
 const setCookie = (req, res, value, maxAgeSec) => res.setHeader('Set-Cookie', `${COOKIE}=${encodeURIComponent(value)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAgeSec}`
-  + (req.headers['x-forwarded-proto'] === 'https' ? '; Secure' : ''));
-// Signed-in user for a request: { open:true } when sign-in is not required (not set up, or no users yet), else the user or null.
+  + (proto(req) === 'https' ? '; Secure' : ''));
+// Signed-in user for a request, or null. Without sign-in (not set up, or no users yet) only this PC gets in,
+// as { open:true }; a hosted copy (Railway) always needs a signed-in user.
 async function who(req) {
-  if (!auth) return { open: true };
-  try { if (await auth.open()) return { open: true }; return await auth.check(cookieOf(req)); } catch { return null; }
+  try {
+    if (!auth || await auth.open()) return local(req) ? { open: true } : null;
+    return await auth.check(cookieOf(req));
+  } catch { return null; }
 }
 const isAdmin = u => !!u && (u.open || (u.access || []).includes('Admin'));
 
@@ -51,18 +54,20 @@ async function omSchedule() {
 }
 
 // NUrul_DB for the page's saved records (reports, drafts, pictures) — the same operations the desktop app
-// offers through om-shim.js, here over HTTP. Records are stamped with this PC's user name, as in the desktop app.
+// offers through om-shim.js, here over HTTP. Records are stamped with the signed-in user's name
+// (without sign-in: this PC's user name, as in the desktop app).
 const me = () => { try { return os.userInfo().username || ''; } catch { return ''; } };
 const DB_OPS = {
-  stamp: (c) => store.stamp(c),
-  list: (c) => store.list(c),
-  get: (c, id) => store.get(c, id),
-  set: (c, id, d) => store.set(c, id, d, me()),
-  add: (c, d) => store.add(c, d, me()),
-  update: (c, id, d) => store.update(c, id, d, me()),
-  remove: (c, id) => store.remove(c, id),
-  putBlob: (mime, b64) => store.putBlob(mime, b64, me()),
+  stamp: (by, c) => store.stamp(c),
+  list: (by, c) => store.list(c),
+  get: (by, c, id) => store.get(c, id),
+  set: (by, c, id, d) => store.set(c, id, d, by),
+  add: (by, c, d) => store.add(c, d, by),
+  update: (by, c, id, d) => store.update(c, id, d, by),
+  remove: (by, c, id) => store.remove(c, id),
+  putBlob: (by, mime, b64) => store.putBlob(mime, b64, by),
 };
+const byName = u => (u && !u.open && u.name) || (HOSTED ? '' : me());
 const WRITES = new Set(['set', 'add', 'update', 'remove']);
 
 // The page gets the same bridge the desktop app's preload gives it, then the same shim.
@@ -71,9 +76,12 @@ call:(op,...args)=>fetch('/api/db',{method:'POST',headers:{'Content-Type':'appli
 .then(async r=>{let j={};try{j=await r.json()}catch(e){}if(!r.ok||j.error)throw new Error(j.error||'HTTP '+r.status);return j.result})};</script>
 <script src="/om-shim.js"></script>`;
 
-// Database routes only answer this PC, and only the page itself (no other website can call them from a browser).
-const local = req => ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress);
-const sameOrigin = req => !req.headers.origin || req.headers.origin === 'http://' + req.headers.host;
+// Data routes answer signed-in users (or this PC when sign-in is off), and only the page itself
+// (no other website can call them from a browser). On Railway nothing counts as "this PC".
+const HOSTED = !!(process.env.RAILWAY_ENVIRONMENT || process.env.RAILWAY_PROJECT_ID);
+const local = req => !HOSTED && ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress);
+const proto = req => (HOSTED && String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim()) || 'http';
+const sameOrigin = req => !req.headers.origin || req.headers.origin === proto(req) + '://' + req.headers.host;
 const jsonPost = req => req.method === 'POST' && sameOrigin(req) && /^application\/json/i.test(req.headers['content-type'] || '');
 const json = (res, code, obj) => { res.writeHead(code, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(obj)); };
 const readBody = (req, max) => new Promise((ok, no) => {
@@ -119,26 +127,25 @@ http.createServer(async (req, res) => {
     catch (e) { return json(res, 503, { error: e.message || String(e) }); }
   }
   if (p === '/api/pm-users') {
-    // Admin → Users: prod_main user names and contact numbers (read-only). This PC only.
-    if (!local(req)) return json(res, 403, { error: 'Forbidden' });
+    // Admin → Users: prod_main user names and contact numbers (read-only). Admin users only.
+    if (!isAdmin(req.who)) return json(res, 403, { error: 'Only Admin users can see this.' });
     if (!omRead) return json(res, 503, { error: 'No prod_main key (PG_PROXY_* in .env) found' });
     try { return json(res, 200, { rows: await omRead.users() }); }
     catch (e) { return json(res, 503, { error: e.message || String(e) }); }
   }
   if (p === '/api/pm-customers') {
-    // Load Profile → new request: prod_main customer search (read-only). This PC only.
-    if (!local(req)) return json(res, 403, { error: 'Forbidden' });
+    // Load Profile → new request: prod_main customer search (read-only).
     if (!omRead) return json(res, 503, { error: 'No prod_main key (PG_PROXY_* in .env) found' });
     try { return json(res, 200, { rows: await omRead.customers(new URL(req.url, 'http://x').searchParams.get('q')) }); }
     catch (e) { return json(res, 503, { error: e.message || String(e) }); }
   }
   if (p === '/api/db/info') {
-    if (!local(req)) return json(res, 403, { error: 'Forbidden' });
     // Not signed in: report "not connected", so nothing loads until sign-in (the page reloads after signing in).
-    return json(res, 200, { connected: !!store && !!(await who(req)), me: me() });
+    const u = await who(req);
+    return json(res, 200, { connected: !!store && !!u, me: byName(u) });
   }
   if (p === '/api/db') {
-    if (!local(req) || !jsonPost(req)) return json(res, 403, { error: 'Forbidden' });
+    if (!jsonPost(req)) return json(res, 403, { error: 'Forbidden' });
     if (!store) return json(res, 503, { error: 'NUrul_DB is not connected (no NURUL_PG_PROXY_* in .env)' });
     try {
       const { op, args } = JSON.parse(await readBody(req, 20 * 1024 * 1024));
@@ -147,11 +154,11 @@ http.createServer(async (req, res) => {
       const a = Array.isArray(args) ? args : [];
       // Only users with Admin access may change the users list.
       if (WRITES.has(op) && a[0] === 'users' && !isAdmin(req.who)) return json(res, 403, { error: 'Only Admin users can change users.' });
-      return json(res, 200, { result: await fn(...a) ?? null });
+      return json(res, 200, { result: await fn(byName(req.who), ...a) ?? null });
     } catch (e) { return json(res, 500, { error: e.message || String(e) }); }
   }
   if (p.startsWith('/_blob/')) {
-    if (!local(req) || !store) { res.writeHead(404); return res.end(); }
+    if (!store) { res.writeHead(404); return res.end(); }
     try {
       const b = await store.getBlob(p.slice(7));
       if (!b) { res.writeHead(404); return res.end(); }
@@ -168,7 +175,7 @@ http.createServer(async (req, res) => {
   fs.readFile(path.join(__dirname, 'index.html'), 'utf8', (e, d) => {
     if (e) { res.writeHead(500); return res.end('error'); }
     // With a NUrul_DB key, the page saves to NUrul_DB through the bridge; without one it keeps saving in the browser.
-    if (store && local(req)) d = d.replace(/<head>/i, '<head>' + BRIDGE);
+    if (store) d = d.replace(/<head>/i, '<head>' + BRIDGE);
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
     res.end(d);
   });
