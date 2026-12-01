@@ -35,13 +35,16 @@ function readSettings(){ try { return JSON.parse(fs.readFileSync(userFile('setti
 function writeSettings(s){ fs.mkdirSync(app.getPath('userData'), { recursive: true }); fs.writeFileSync(userFile('settings.json'), JSON.stringify(s, null, 2)); }
 const myName = () => readSettings().name || os.userInfo().username || '';
 
-let store = null, storeSource = null;
+let store = null, storeSource = null, omRead = null;
 function loadStore(){
-  store = null; storeSource = null;
+  store = null; storeSource = null; omRead = null;
+  // NUrul_DB and the O&M Schedule's prod_main keys are found separately, so an older imported
+  // file without prod_main keys still uses the ones bundled in the installer.
   for(const [p, src] of [[importedEnvPath(), 'imported'], [bundledEnvPath(), 'bundled']]){
     try {
       const env = omdb.parseEnv(fs.readFileSync(p, 'utf8'));
-      if(omdb.hasKeys(env)){ store = omdb.createStore(env); storeSource = src; return; }
+      if(!omRead) omRead = omdb.createOmSchedule(env);
+      if(!store && omdb.hasKeys(env)){ store = omdb.createStore(env); storeSource = src; }
     } catch {}
   }
 }
@@ -99,6 +102,24 @@ function setupProtocol(){
   protocol.handle(SCHEME, async req => {
     const p = new URL(req.url).pathname;
     if(p.startsWith('/_blob/')) return serveBlob(p.slice(7));
+    if(p === '/api/om-schedule'){
+      try{
+        if(!omRead) throw new Error('No prod_main key (PG_PROXY_*) on this PC');
+        return Response.json({ rows: await omRead(), at: Date.now() });
+      }catch(e){ return Response.json({ error: e.message || String(e) }, { status: 503 }); }
+    }
+    if(p === '/api/pm-customers'){
+      try{
+        if(!omRead) throw new Error('No prod_main key (PG_PROXY_*) on this PC');
+        return Response.json({ rows: await omRead.customers(new URL(req.url).searchParams.get('q')) });
+      }catch(e){ return Response.json({ error: e.message || String(e) }, { status: 503 }); }
+    }
+    if(p === '/api/pm-users'){
+      try{
+        if(!omRead) throw new Error('No prod_main key (PG_PROXY_*) on this PC');
+        return Response.json({ rows: await omRead.users() });
+      }catch(e){ return Response.json({ error: e.message || String(e) }, { status: 503 }); }
+    }
     const file = resolveAsset(p);
     if(!file) return new Response('Not found', { status: 404 });
     if(path.basename(file) === 'index.html'){
@@ -161,9 +182,10 @@ async function importConnection(){
     dialog.showMessageBox(mainWindow, { type: 'error', title: 'Could not connect', message: 'NUrul_DB did not accept this connection.', detail: String(e.message || e) });
     return;
   }
-  // Keep only the three keys this app needs.
+  // Keep only the keys this app needs: NUrul_DB, plus the prod_main O&M Schedule keys if the file has them.
+  const keep = [...omdb.KEYS, ...(omdb.OM_KEYS.every(k => env[k]) ? omdb.OM_KEYS : [])];
   fs.mkdirSync(app.getPath('userData'), { recursive: true });
-  fs.writeFileSync(importedEnvPath(), omdb.KEYS.map(k => `${k}=${env[k]}`).join('\n') + '\n');
+  fs.writeFileSync(importedEnvPath(), keep.map(k => `${k}=${env[k]}`).join('\n') + '\n');
   loadStore(); buildMenu();
   await dialog.showMessageBox(mainWindow, { type: 'info', title: 'Connected', message: 'Connected to NUrul_DB.', detail: 'Records are now shared with everyone connected. Records saved on this PC before stay here and are not shown while connected.' });
   mainWindow && mainWindow.reload();

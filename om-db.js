@@ -9,7 +9,7 @@
 const crypto = require('node:crypto');
 
 // The only collections the page may read or write.
-const COLLECTIONS = new Set(['reports', 'issues', 'rectify', 'drawings', 'loadprofiles', 'manuals', 'tcjobs']);
+const COLLECTIONS = new Set(['reports', 'issues', 'rectify', 'drawings', 'loadprofiles', 'manuals', 'tcjobs', 'omcustomers', 'stvisits', 'users']);
 const KEYS = ['NURUL_PG_PROXY_URL', 'NURUL_PG_PROXY_DATABASE', 'NURUL_PG_PROXY_TOKEN'];
 
 function parseEnv(text) {
@@ -119,4 +119,95 @@ function createStore(env) {
   };
 }
 
-module.exports = { parseEnv, hasKeys, createStore, COLLECTIONS, KEYS };
+// O&M schedule: pending support tickets from the main app (prod_main, public.support_ticket), read-only key.
+// Returns pending tickets (any status except solved / deleted; empty counts as unread) and solved ones;
+// the page lists only pending, the site issue summary also counts solved. Deleted are left out. Never writes.
+const OM_KEYS = ['PG_PROXY_URL', 'PG_PROXY_DATABASE', 'PG_PROXY_TOKEN'];
+function createOmSchedule(env) {
+  if (!OM_KEYS.every(k => env && env[k])) return null;
+  const { PG_PROXY_DATABASE: dbName, PG_PROXY_TOKEN: token } = env;
+  // Accept the proxy's base address or its /api/sql endpoint.
+  const url = /\/api\/sql\/?$/.test(env.PG_PROXY_URL) ? env.PG_PROXY_URL : env.PG_PROXY_URL.replace(/\/+$/, '') + '/api/sql';
+  const run = async (sql, params = []) => {
+    const r = await fetch(url, {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ db_name: dbName, sql, params }),
+      signal: AbortSignal.timeout(20000),
+    });
+    let j = {};
+    try { j = await r.json(); } catch {}
+    if (!r.ok || j.error) throw new Error(j.error || 'HTTP ' + r.status);
+    return j.rows || [];
+  };
+  const omSchedule = () => run(OM_SCHEDULE_SQL);
+  // Admin → Users: names and contact numbers of the main app's users (read-only, blocked users left out).
+  omSchedule.users = () => run(PM_USERS_SQL);
+  // Load Profile → new request: customers whose name contains the text (read-only, at most 20).
+  omSchedule.customers = q => {
+    const s = String(q || '').trim().slice(0, 80);
+    if (s.length < 2) return Promise.resolve([]);
+    return run(PM_CUSTOMERS_SQL, [s.replace(/[\\%_]/g, '\\$&')]);
+  };
+  return omSchedule;
+}
+
+const PM_USERS_SQL = `
+select u.bubble_id as id, trim(u.name) as name, nullif(trim(u.contact), '') as contact, u.main_department as dept
+from public."user" u
+where nullif(trim(u.name), '') is not null
+  and not coalesce('blocked' = any(u.access_level), false) and coalesce(u.agent_type, '') <> 'block'
+order by lower(trim(u.name))`;
+
+// System and inverter from an invoice's package items (product rows), for an invoice row aliased "i"; inverter kW
+// from the rating, else the number before "K"/"KW" in its name (e.g. "SAJ R6 12.5KW", "H2-15K").
+const PKG_JOINS = `
+left join lateral (select sum(pi.qty * pr.solar_output_rating) / 1000.0 as kwp
+  from public.package pk cross join lateral unnest(pk.linked_package_item) u(b)
+  join public.package_item pi on pi.bubble_id = u.b join public.product pr on pr.bubble_id = pi.product
+  where pk.bubble_id = i.linked_package and pr.solar_output_rating > 0) pv on true
+left join lateral (select sum(coalesce(pr.inverter_rating::numeric,
+      nullif(substring(pr.name from '([0-9]+(?:[.][0-9]+)?)[[:space:]]*[Kk]'), '')::numeric) * coalesce(pi.qty, 1)) as kw,
+    string_agg(trim(pr.name) || case when pi.qty > 1 then ' ×' || pi.qty::int else '' end, ' + ' order by pi.sort) as model
+  from public.package pk cross join lateral unnest(pk.linked_package_item) u(b)
+  join public.package_item pi on pi.bubble_id = u.b join public.product pr on pr.bubble_id = pi.product
+  where pk.bubble_id = i.linked_package and pr.name ~* 'inverter') iv on true`;
+
+const PM_CUSTOMERS_SQL = `
+select c.customer_id as id, trim(c.name) as name, nullif(trim(c.phone), '') as phone,
+  concat_ws(', ', nullif(c.address, ''), nullif(c.postcode, ''), nullif(c.city, ''), nullif(c.state, '')) as addr,
+  coalesce(nullif(trim(au.name), ''), nullif(trim(ag.name), ''), nullif(trim(cu.name), '')) as agent,
+  round(coalesce(pv.kwp, i.panel_qty * i.panel_rating / 1000.0)::numeric, 2) as kwp,
+  round(iv.kw::numeric, 2) as inv_kw, iv.model as inv_model
+from public.customer c
+left join lateral (select x.panel_qty, x.panel_rating, x.linked_package, x.linked_agent
+  from public.invoice x where x.linked_customer = c.customer_id and coalesce(x.is_deleted, false) = false
+  order by x.is_latest desc nulls last, x.created_at desc nulls last limit 1) i on true
+left join public."user" au on au.bubble_id = i.linked_agent
+left join public.agent ag on ag.bubble_id = i.linked_agent
+left join public."user" cu on cu.bubble_id = c.created_by
+${PKG_JOINS}
+where c.name ilike '%' || $1 || '%'
+order by (c.name ilike $1 || '%') desc, lower(trim(c.name))
+limit 20`;
+
+const OM_SCHEDULE_SQL = `
+select t.id, t.title, t.problem_description as detail, t.technician_remark as remark,
+  coalesce(nullif(t.status, ''), 'unread') as status, t.created_date as reported, t.modified_date as modified,
+  t.images, t.video_url as video, t.link_customer,
+  c.name as cust, c.phone, c.email,
+  concat_ws(', ', nullif(c.address, ''), nullif(c.postcode, ''), nullif(c.city, ''), nullif(c.state, '')) as addr,
+  u.name as agent, i.invoice_number, i.panel_qty, i.panel_rating, i.package_name_snapshot as package,
+  round(coalesce(pv.kwp, i.panel_qty * i.panel_rating / 1000.0)::numeric, 2) as kwp,
+  round(iv.kw::numeric, 2) as inv_kw, iv.model as inv_model
+from public.support_ticket t
+left join public.customer c on c.customer_id = t.link_customer
+left join public."user" u on u.bubble_id = t.created_by
+left join lateral (select x.invoice_number, x.panel_qty, x.panel_rating, x.package_name_snapshot, x.linked_package
+  from public.invoice x where x.linked_customer = t.link_customer and coalesce(x.is_deleted, false) = false
+  order by x.is_latest desc nulls last, x.created_at desc nulls last limit 1) i on true
+${PKG_JOINS}
+where coalesce(t.status, '') <> 'deleted'
+order by t.created_date desc nulls last, t.id desc`;
+
+module.exports = { parseEnv, hasKeys, createStore, createOmSchedule, COLLECTIONS, KEYS, OM_KEYS };

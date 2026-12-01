@@ -54,7 +54,8 @@ tr.sub td{font-weight:600;background:#fafbfc}tr.tot td{font-weight:700;backgroun
 .sidehead{padding:0 10px 10px;margin-bottom:6px;border-bottom:1px solid #2c2b35;display:flex;flex-direction:column;gap:2px}.sidehead b{color:#fff;font-size:17px;letter-spacing:.2px}.sidehead span{color:#fff;font-size:12px;font-weight:700}
 .side em{font-style:normal;font-size:10px;background:#2c2b35;color:#aab;border-radius:10px;padding:1px 7px}
 .content{min-width:0}
-@media(max-width:820px){.app{grid-template-columns:minmax(0,1fr)}.side{flex-direction:row;overflow-x:auto;align-items:center;padding:8px}.side img{width:90px;margin:0 8px 0 0;flex:none}.side a{white-space:nowrap;flex:none}.sidehead{border-bottom:0;margin:0 8px 0 0;padding:0 4px;flex:none;white-space:nowrap}}
+.side{position:sticky;top:0;height:100vh;overflow-y:auto;box-sizing:border-box}.side .sadmin{margin-top:auto}.side a.sadmin:not(.on),.side a.sout{background:#fff;color:#1c1b22;font-weight:600}.side a.sadmin:not(.on):hover,.side a.sout:hover{background:#e6e7ea;color:#1c1b22}.side .sout{margin-top:6px}
+@media(max-width:820px){.app{grid-template-columns:minmax(0,1fr);align-content:start}.side .sadmin{margin-top:0}.side{position:static;height:auto;flex-direction:row;overflow-x:auto;align-items:center;padding:8px}.side img{width:90px;margin:0 8px 0 0;flex:none}.side a{white-space:nowrap;flex:none}.sidehead{border-bottom:0;margin:0 8px 0 0;padding:0 4px;flex:none;white-space:nowrap}}
 .dp{padding:16px;max-width:1300px;margin:auto}.dp h1{margin:0;font-size:22px}
 .dh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .btn{background:var(--acc);color:#1c1400;font-weight:600;padding:9px 14px;border-radius:8px;text-decoration:none}
@@ -69,6 +70,36 @@ tr.sub td{font-weight:600;background:#fafbfc}tr.tot td{font-weight:700;backgroun
 .cb i{display:block;width:100%;background:var(--acc);border-radius:4px 4px 0 0;min-height:2px}
 .th{display:flex;justify-content:space-between;align-items:center;gap:10px}.th input{max-width:240px}
 .tw{overflow-x:auto}.tw table{min-width:720px}.tw th{background:transparent;color:var(--mut)}.tw td,.tw th{border-color:var(--line)}
+#itbl th{border-bottom:2px solid var(--mut);white-space:nowrap;text-align:center!important}
+.dp>.tabs{padding:0;margin:-4px 0 16px}
+html.authwait .app{visibility:hidden}body.signin .side{display:none}body.signin .app{grid-template-columns:minmax(0,1fr)}
+.sib{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;box-sizing:border-box}
+.sicard{width:min(420px,100%);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 24px;box-sizing:border-box}
+.sihd{display:flex;align-items:center;gap:14px;margin-bottom:26px}.sihd img{height:54px;width:auto;background:#100f14;padding:6px 10px;border-radius:8px;flex:none}
+.sit b{display:block;font-size:20px;line-height:1.2}.sit span{display:block;font-size:12px;font-weight:600;color:var(--mut)}
+.sih{font-size:18px;margin:0 0 14px}.siwide{display:block;width:100%;margin-top:12px;padding:10px}
+.siotp{font-size:24px;letter-spacing:10px;text-align:center;font-variant-numeric:tabular-nums}
+.psub{font-size:20px;font-weight:600;color:var(--acc);margin:14px 0 2px;line-height:1.3}
+.dh .note:empty::before{content:'\00a0'}
+#ityp{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pgrow{display:flex;justify-content:flex-end}
+.svc input[type=date]:invalid:not(:focus),.svc input::placeholder{color:var(--mut);opacity:1}
+.svc input{display:block;width:118px;padding:3px 5px;font-size:12px;margin:0 auto 3px}
+#itbl :is(th,td):nth-child(n+3):nth-child(-n+10){text-align:center}
+#itbl td:nth-child(11){white-space:nowrap}
+#itbl td:nth-child(1),#itbl td:nth-child(11){text-transform:uppercase}
+.galm{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px}.galm[hidden]{display:none}
+.galbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:min(960px,100%);max-height:100%;display:flex;flex-direction:column;gap:10px}
+.galhd{display:flex;justify-content:space-between;align-items:center;gap:10px}.galimg{display:flex;align-items:center;gap:8px;min-height:0}
+.galimg img{flex:1;min-width:0;max-height:70vh;object-fit:contain;border-radius:8px;background:#000}.galnav{font-size:22px;padding:6px 12px}
+.galth{display:flex;gap:6px;overflow-x:auto}.galth img{height:56px;width:76px;object-fit:cover;border-radius:6px;cursor:pointer;opacity:.55;border:2px solid transparent}.galth img.on{opacity:1;border-color:var(--acc)}
+#galo{align-self:flex-end}
+.pgr{margin-left:auto;display:inline-flex;align-items:center;gap:6px}.pgr button{padding:5px 10px;font-size:12px}.pgr button:disabled{opacity:.4;cursor:default}
+.pgh{padding-bottom:0}.pgh .tabs{margin-bottom:0}.hasph>.dp:not(.pgh)>h1{display:none}
+@media print{.pgh{display:none!important}}
+.pgh,#v-admin>.dp,#v-dashboard>.dp,#v-omdash>.dp,#v-issues>.dp,#v-calendar>.dp,#v-engdash>.dp,#v-loadprofile>.dp,#v-tc>.dp,#v-submission>.dp,#v-installation>.dp{padding-top:40px}
+.pgh h1,#v-admin .dh h1,#v-dashboard .dh h1,#v-omdash .dh h1,#v-issues .dh h1,#v-calendar .dh h1,#v-engdash .dh h1,#v-loadprofile .dh h1,#v-tc .dh h1,#v-submission .dh h1,#v-installation .dh h1{font-size:30px;line-height:1.2}
+.gal{position:relative;display:inline-flex;color:var(--acc);padding:4px 8px 0 0;vertical-align:middle}
+.gal b{position:absolute;top:-2px;right:-4px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--acc);color:#fff;font-size:10px;line-height:16px;text-align:center}
 .tw button{padding:4px 8px;font-size:12px}
 @media print{.side,.bar,.panel,.tabs{display:none!important}.app{display:block!important}h3{break-after:avoid}.paper h3.pb{margin-top:0}}
 .tabs{display:flex;gap:6px;padding:10px 12px 0;border-bottom:1px solid var(--line);overflow-x:auto}.tabs[hidden]{display:none}.tabs a{padding:8px 14px;text-decoration:none;color:var(--mut);font-size:14px;white-space:nowrap}.tabs a.on{color:var(--ink);font-weight:600;border-bottom:3px solid var(--acc)}.tabs em{font-style:normal;font-size:10px;background:var(--line);border-radius:10px;padding:1px 7px;margin-left:4px}
@@ -87,17 +118,17 @@ textarea{width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;b
 @media print{#v-tc .dh,#v-tc #tck,#v-tc #tclist{display:none!important}}.tcs input{padding:4px;font-size:12px}.tcs td,.tcs th{padding:2px;text-align:center}
 </style></head>
 <body>
-<div class="app"><nav class="side"><img id="brand" alt="Eternalgy"><div class="sidehead"><b>Engineering</b><span>Electrical and O&amp;M</span></div><a href="#dashboard" data-v="dashboard">Dashboard</a><a href="#engdashboard" data-v="drawing">Engineering</a><a href="#omdashboard" data-v="om">O&amp;M</a></nav><div class="content">
+<div class="app"><nav class="side"><img id="brand" alt="Eternalgy"><div class="sidehead"><b>Engineering</b><span>Electrical and O&amp;M</span></div><a href="#dashboard" data-v="dashboard">Dashboard</a><a href="#engdashboard" data-v="drawing">Engineering</a><a href="#omdashboard" data-v="om">O&amp;M</a><a href="#admin" data-v="admin" class="sadmin">Admin</a><a href="#signin" class="sout" id="sout" onclick="siSignOut();return false">Sign out</a></nav><div class="content">
 <div class="tabs" id="omtabs" hidden><a href="#omdashboard" data-v="omdash">Dashboard</a><a href="#issue" data-v="issues">Site Issue</a><a href="#saving" data-v="report">Saving Report</a><a href="#analysis" data-v="analysis">Analysis Report <em>Soon</em></a><a href="#rectification" data-v="rectify">Rectification Report</a><a href="#calendar" data-v="calendar">Calendar</a></div>
 <div class="tabs" id="drtabs" hidden><a href="#engdashboard" data-v="engdash">Dashboard</a><a href="#submission" data-v="submission">Submission Drawing</a><a href="#installation" data-v="installation">Installation Drawing</a><a href="#loadprofile" data-v="loadprofile">Load Profile</a><a href="#manual" data-v="manual">O&amp;M Manual</a><a href="#tc" data-v="tc">T&amp;C</a></div>
 <section id="v-dashboard"><div class="dp"><div class="dh"><div><h1>Dashboard</h1><span class="note" id="mstore"></span></div><a class="btn" href="#summary">Export all summary (PDF)</a></div>
 <h3 class="gh">Engineering</h3><div class="mods" id="mdr"></div>
 <h3 class="gh">O&amp;M</h3><div class="mods" id="mom"></div>
 <div class="card" id="xcard"><h3>Export summary</h3>
-<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span id="xper"></span><input type="date" id="xdate" style="max-width:170px"><button onclick="xCsv()">Download CSV</button><button class="g" onclick="window.print()">Print / Save as PDF</button><span class="note" id="xmsg"></span></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span id="xper"></span><span style="position:relative;display:inline-block"><input id="xdatedp" readonly tabindex="-1" placeholder="Pick a day" style="max-width:150px;cursor:pointer"><input type="date" id="xdate" aria-label="Summary date" onclick="try{this.showPicker()}catch(e){}" style="position:absolute;inset:0;width:100%;opacity:0;cursor:pointer"></span><button class="g" id="xdateclr" hidden onclick="dayClr('xdate')" aria-label="Clear date" title="Clear date" style="padding:6px 10px">&#x2715;</button><span style="margin-left:auto;display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><span class="note" id="xmsg"></span><button onclick="xCsv()">Download CSV</button><button class="g" onclick="window.print()">Print / Save as PDF</button></span></div>
 <div id="xrange" style="margin:10px 0;font-weight:600"></div><div class="tw" id="xtbl"></div></div>
 <div class="card" id="pcard"><h3>PIC work done</h3><p class="note" style="margin:0 0 8px">Work recorded against each PIC across the app: drawings, load profile jobs, site visits, rectification reports and O&amp;M manuals.</p>
-<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span id="pper"></span><label style="flex-direction:row;align-items:center;gap:6px">PIC <select id="ppic" style="width:auto;min-width:160px" onchange="ppv=this.value;renderPic()"></select></label><input type="date" id="pdate" style="max-width:170px"><button onclick="pCsv()">Download CSV</button><button class="g" onclick="window.print()">Print / Save as PDF</button><span class="note" id="pmsg"></span></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span id="pper"></span><label style="display:inline-flex;flex-direction:row;align-items:center;gap:6px">PIC <select id="ppic" style="width:auto;min-width:160px" onchange="ppv=this.value;renderPic()"></select></label><span style="position:relative;display:inline-block"><input id="pdatedp" readonly tabindex="-1" placeholder="Pick a day" style="max-width:150px;cursor:pointer"><input type="date" id="pdate" aria-label="Summary date" onclick="try{this.showPicker()}catch(e){}" style="position:absolute;inset:0;width:100%;opacity:0;cursor:pointer"></span><button class="g" id="pdateclr" hidden onclick="dayClr('pdate')" aria-label="Clear date" title="Clear date" style="padding:6px 10px">&#x2715;</button><span style="margin-left:auto;display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><span class="note" id="pmsg"></span><button onclick="pCsv()">Download CSV</button><button class="g" onclick="window.print()">Print / Save as PDF</button></span></div>
 <div id="prange" style="margin:10px 0;font-weight:600"></div><div class="tw" id="ptbl"></div></div></div></section>
 <section id="v-omdash" hidden><div class="dp"><div class="dh"><div><h1>O&amp;M Dashboard</h1><span class="note" id="store"></span></div><div><a class="btn" href="#saving">+ Saving report</a> <a class="btn" href="#rectification">+ Rectification report</a></div></div>
 <div class="card"><h3>Drafts (not submitted)</h3><div class="tw" id="dtbl"></div></div>
@@ -110,9 +141,9 @@ textarea{width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;b
 <aside class="panel" id="panel" data-t="tou"></aside>
 <main><div class="bar" style="margin-bottom:8px"><button onclick="saveRep('submit')">Submit report</button><button class="g" onclick="saveRep('draft')">Save draft</button><button class="g" onclick="window.print()">Print / Save as PDF</button> <span id="sst" class="note"></span></div><article class="paper" id="paper"></article></main>
 </div></section>
-<section id="v-issues" hidden><div class="dp"><div class="dh"><div><h1>Site Issue</h1><span class="note" id="istore"></span></div><div><button onclick="iNew()">+ Log issue</button> <button class="g" onclick="iImpToggle()">Import issues</button></div></div>
+<section id="v-issues" hidden><div class="dp"><div class="dh"><div><h1>Site Issue</h1><span class="note" id="istore"></span></div></div>
 <div class="kpis" id="ik"></div>
-<div class="card" id="isum"><h3>Site issue summary</h3><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span id="isper"></span><input type="date" id="isdate" style="max-width:170px"><button onclick="isCsv()">Download CSV</button><button class="g" onclick="window.print()">Print / Save as PDF</button><span class="note" id="ismsg"></span></div><div id="isrange" style="margin:10px 0;font-weight:600"></div><div class="kpis" id="iskp"></div><div class="tw" id="istbl" style="margin-top:10px"></div></div>
+<div class="card" id="isum"><h3 style="font-size:20px">Site issue summary</h3><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span id="isper"></span><span style="position:relative;display:inline-block"><input id="isdatedp" readonly tabindex="-1" placeholder="Pick a day" style="max-width:150px;cursor:pointer"><input type="date" id="isdate" aria-label="Summary date" onclick="try{this.showPicker()}catch(e){}" style="position:absolute;inset:0;width:100%;opacity:0;cursor:pointer"></span><button class="g" id="isdateclr" hidden onclick="dayClr('isdate')" aria-label="Clear date" title="Clear date" style="padding:6px 10px">&#x2715;</button><span class="note" id="ismsg" style="margin-left:auto"></span><button onclick="isCsv()">Download CSV</button><button class="g" onclick="window.print()">Print / Save as PDF</button></div><div id="isrange" style="margin:26px 0 10px;font-weight:600"></div><div class="kpis" id="iskp"></div><div class="tw" id="istbl" style="margin-top:10px"></div></div>
 <div class="card" id="iform" hidden><h3>Log site issue <span class="note" id="ino"></span></h3>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;align-items:end">
 <div><div class="note">Source</div><button type="button" id="isrc1" onclick="iSrc('Client reported')">Client reported</button><button type="button" class="g" id="isrc2" onclick="iSrc('Monitoring')">Monitoring</button></div>
@@ -131,7 +162,7 @@ textarea{width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;b
 <label>Or upload file(s)<input type="file" id="ifile" multiple accept=".csv,.txt,.xlsx,.xls,.pdf,image/*"></label>
 <button onclick="iRead()">Read with Claude</button> <button class="g" onclick="$('iimp').hidden=true">Close</button> <span class="note" id="iimsg"></span>
 <div class="tw" id="iprev" style="margin-top:10px"></div></div>
-<div class="card"><div class="th"><div id="ichips"></div><input id="iq" placeholder="Search client, ticket or type"></div><div id="ityp" style="margin:10px 0"></div><div class="tw" id="itbl"></div></div></div></section>
+<div class="card"><h3 style="font-size:20px">O&M Schedule</h3><div class="th"><div id="ichips"></div><input id="iq" placeholder="Search client, ticket or type"></div><div id="ityp" style="margin:10px 0"></div><div class="tw" id="itbl"></div></div></div></section>
 <section id="v-analysis" hidden><div class="dp"><h1>Analysis Report</h1><div class="card">Coming soon – system performance and analysis reports will be added here.</div></div></section>
 <section id="v-rectify" hidden><div class="wrap"><aside class="panel" id="rpanel"></aside><main><div class="bar" style="margin-bottom:8px"><button onclick="rSave('submit')">Submit report</button><button class="g" onclick="rSave('draft')">Save draft</button><button class="g" onclick="window.print()">Print / Save as PDF</button> <span id="rst" class="note"></span></div><article class="paper" id="rpaper"></article></main></div></section>
 <section id="v-calendar" hidden><div class="dp"><div class="dh"><div><h1>Calendar</h1><span class="note">Technician site visits for issue rectification</span></div></div>
@@ -140,12 +171,13 @@ textarea{width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;b
 <div class="card"><h3>Not yet scheduled</h3><div class="tw" id="cuns"></div></div></div></section>
 <section id="v-engdash" hidden><div class="dp"><div class="dh"><div><h1>Engineering Dashboard</h1><span class="note" id="estore"></span></div></div>
 <div class="kpis" id="ekp"></div>
-<div class="card" id="esum"><h3>Drawing summary</h3><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span id="eper"></span><input type="date" id="edate" style="max-width:170px"><button onclick="eCsv()">Download CSV</button><button class="g" onclick="window.print()">Print / Save as PDF</button><span class="note" id="emsg"></span></div>
+<div class="card" id="esum"><h3>Drawing summary</h3><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span id="eper"></span><span style="position:relative;display:inline-block"><input id="edatedp" readonly tabindex="-1" placeholder="Pick a day" style="max-width:150px;cursor:pointer"><input type="date" id="edate" aria-label="Summary date" onclick="try{this.showPicker()}catch(e){}" style="position:absolute;inset:0;width:100%;opacity:0;cursor:pointer"></span><button class="g" id="edateclr" hidden onclick="dayClr('edate')" aria-label="Clear date" title="Clear date" style="padding:6px 10px">&#x2715;</button><span style="margin-left:auto;display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><span class="note" id="emsg"></span><button onclick="eCsv()">Download CSV</button><button class="g" onclick="window.print()">Print / Save as PDF</button></span></div>
 <div id="erange" style="margin:10px 0;font-weight:600"></div><div class="tw" id="etbl"></div><div class="tw" id="elp" style="margin-top:12px"></div><div class="tw" id="eom" style="margin-top:12px"></div><div class="tw" id="etc" style="margin-top:12px"></div><div class="tw" id="echart" style="margin-top:12px"></div><div class="tw" id="ebrk" style="margin-top:12px"></div></div></div></section>
 <section id="v-loadprofile" hidden><div class="dp"><div class="dh"><div><h1>Load Profile</h1><span class="note">Load profile requests and device arrangement</span></div><div><button id="lvl" onclick="lView('list')">Requests</button> <button class="g" id="lvc" onclick="lView('cal')">Calendar</button> <button onclick="lNew()">+ New request</button></div></div>
 <div class="kpis" id="lk"></div>
 <div class="card" id="lform" hidden><h3 id="lht">New load profile request</h3>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px"><label>Client name<input id="lpc"></label><label>Agent<input id="lpg" list="lpagents"></label><datalist id="lpagents"></datalist><label>Phase<select id="lpp"><option value=""></option><option>Single phase</option><option>Three phase</option></select></label><label>System size (kWp)<input type="number" step="any" min="0" id="lpk"></label><label>Inverter size (kW)<input type="number" step="any" min="0" id="lpi"></label><label>Action / feedback<input id="lpx" list="lpxl"></label><datalist id="lpxl"><option value="SELCO"><option value="LOAD PROFILE"></datalist><label>Device used<select id="lpdv"></select></label><label>PIC (person in charge)<input id="lppic" list="lppicl"></label><datalist id="lppicl"></datalist><label>Install date<input type="date" id="lpid"></label><label>Dismantle date<input type="date" id="lpdd"></label></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px"><label>Client name<input id="lpc" autocomplete="off" placeholder="Type part of a prod_main name, then Enter" oninput="lcType()" onkeydown="if(event.key=='Enter'){event.preventDefault();lcEnter()}"></label><label>Agent<input id="lpg" list="lpagents"></label><datalist id="lpagents"></datalist><label>Phase<select id="lpp"><option value=""></option><option>Single phase</option><option>Three phase</option></select></label><label>System size (kWp)<input type="number" step="any" min="0" id="lpk"></label><label>Inverter size (kW)<input type="number" step="any" min="0" id="lpi"></label><label>Action / feedback<input id="lpx" list="lpxl"></label><datalist id="lpxl"><option value="SELCO"><option value="LOAD PROFILE"></datalist><label>Device used<select id="lpdv"></select></label><label>PIC (person in charge)<input id="lppic" list="lppicl"></label><datalist id="lppicl"></datalist><label>Install date<input type="date" id="lpid"></label><label>Dismantle date<input type="date" id="lpdd"></label></div>
+<div class="note" id="lclink" style="margin:8px 0 4px"></div>
 <label>Address<input id="lpa"></label><label>Note (optional)<textarea id="lpn"></textarea></label>
 <p class="note">Status follows the dates automatically: Open before the install date, In progress from the install date, Completed after the dismantle date. To record a job that is already done, enter its device, PIC and the past install and dismantle dates.</p>
 <button onclick="lSave()">Save</button> <button class="g" onclick="$('lform').hidden=true">Cancel</button> <button class="g" id="lpdel" onclick="lDel()" hidden>Delete</button> <span class="note" id="lpmsg"></span></div>
@@ -167,6 +199,23 @@ textarea{width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;b
 <div id="tcedit" hidden><div class="wrap" style="padding:0;margin-bottom:12px"><aside class="panel" id="tcpanel"></aside><main><div class="bar" style="margin-bottom:8px"><button onclick="tcSave('submit')">Submit report</button><button class="g" onclick="tcSave('draft')">Save draft</button><button class="g" onclick="window.print()">Print / Save as PDF</button><button class="g" onclick="tcClose()">Close</button><button class="g" id="tcdel" onclick="tcDel()" hidden>Delete</button> <span id="tcmsg" class="note"></span></div><article class="paper" id="tcpaper"></article></main></div></div>
 <div class="kpis" id="tck"></div>
 <div class="card" id="tclist"><div class="th" style="flex-wrap:wrap;gap:8px"><div id="tcchips"></div><input id="tcq" placeholder="Search client, address or PIC"></div><div class="tw" id="tctbl" style="margin-top:10px"></div></div></div></section>
+<section id="v-signin" hidden><div class="sib"><div class="sicard">
+<div class="sihd"><img id="silogo" alt="Eternalgy"><div class="sit"><b>Engineering</b><span>Electrical and O&amp;M</span></div></div>
+<h2 class="sih">Sign in</h2>
+<div id="sistep1"><label>Contact number<input id="siph" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 012-345 6789" onkeydown="if(event.key=='Enter'){event.preventDefault();siSend()}"></label>
+<button class="siwide" onclick="siSend()">Send OTP</button></div>
+<div id="sistep2" hidden><p class="note" style="margin:0 0 10px">Enter the 6-digit code sent to <b id="siphs"></b>. <a href="javascript:void 0" onclick="siBack()" style="color:var(--acc)">Change number</a></p>
+<input id="siotp" class="siotp" inputmode="numeric" autocomplete="one-time-code" placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;" aria-label="One-time code" oninput="this.value=this.value.replace(/\D/g,'').slice(0,6)" onkeydown="if(event.key=='Enter'){event.preventDefault();siVerify()}">
+<button class="siwide" onclick="siVerify()">Sign in</button><button class="g siwide" id="siresend" onclick="siSend(1)">Resend OTP</button></div>
+<p class="note" id="simsg" role="status" style="margin:12px 0 0;min-height:1.3em"></p></div></div></section>
+<section id="v-admin" hidden><div class="dp"><div class="dh"><div><h1>Admin</h1><span class="note" id="austore"></span></div></div>
+<div class="card" id="aucard"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3 style="font-size:20px;margin:0">Users</h3><span style="display:inline-flex;gap:8px;align-items:center"><span class="note" id="aucount"></span><button onclick="auNew()">+ Add user</button></span></div>
+<p class="note" style="margin:6px 0 0">Users sign in with their contact number and a WhatsApp code. Page Access decides which sections they see.</p>
+<div id="auform" hidden style="margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:10px"><h3 id="auft" style="margin-top:0">New user</h3>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px"><label>Username<input id="au_name" autocomplete="off" placeholder="Type any part of a prod_main name, then Enter" oninput="auType(event)" onkeydown="if(event.key=='Enter'){event.preventDefault();auEnter()}"></label><label>Contact number<input id="au_phone" type="tel" autocomplete="off" placeholder="e.g. 012-345 6789"></label></div>
+<div class="note" id="aulink" style="margin-top:6px"></div><div style="margin:10px 0 4px">Page Access</div><div id="au_access" style="display:flex;gap:16px;flex-wrap:wrap"></div>
+<div style="margin-top:12px"><button onclick="auSave()">Save</button> <button class="g" onclick="auClose()">Cancel</button> <span class="note" id="aumsg"></span></div></div>
+<div class="pgrow" id="aupg" style="margin-top:10px"></div><div class="tw" id="autbl" style="margin-top:6px"></div></div></div></section>
 <section id="v-sumrep" hidden><div class="dp"><div class="bar" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px"><a class="btn" href="#dashboard" style="background:var(--line);color:var(--ink)">‹ Back to Dashboard</a><span id="sper"></span><input type="date" id="sdate" style="max-width:170px"><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="sdet" style="width:auto"> Include each PIC's item list</label><button onclick="window.print()">Print / Save as PDF</button></div><article class="paper" id="spaper"></article></div></section>
 <section id="v-dayrep" hidden><div class="dp"><div class="bar" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px"><a class="btn" href="#calendar" style="background:var(--line);color:var(--ink)">‹ Back to Calendar</a><label style="flex-direction:row;align-items:center;gap:6px">Date <input type="date" id="drdate" style="width:auto"></label><label style="flex-direction:row;align-items:center;gap:6px">Technician <select id="drtech" style="width:auto"></select></label><button onclick="window.print()">Print / Save as PDF</button></div><article class="paper" id="drpaper"></article></div></section>
 <section id="v-submission" hidden><div class="dp"><h1>Submission Drawing</h1><div class="card">Coming soon – drawings for authority submission will be added here.</div></div></section>
@@ -284,7 +333,7 @@ $('brand').src=LOGO;
 let recs=[],db=null,user=null,me='',lastSaved='';
 const LS='sar_reports';
 const lload=()=>{try{return JSON.parse(localStorage.getItem(LS)||'[]')}catch(e){return[]}},lsave=()=>{try{localStorage.setItem(LS,JSON.stringify(recs))}catch(e){}};
-function fallback(){db=null;recs=lload();renderDash();try{rects=rload();renderRect()}catch(e){}try{tix=iload();renderIssues()}catch(e){}try{drw=dload();renderDrw();renderMain()}catch(e){}try{lpr=lpload();renderLP();renderMain()}catch(e){}try{mrecs=mload();renderManual();renderMain()}catch(e){}try{tcr=tcload();renderTC();renderMain()}catch(e){}}
+function fallback(){db=null;window.stvOn=0;window.auOn=0;setTimeout(()=>{try{stvSub();auSub()}catch(e){}});recs=lload();renderDash();try{rects=rload();renderRect()}catch(e){}try{tix=iload();renderIssues()}catch(e){}try{drw=dload();renderDrw();renderMain()}catch(e){}try{lpr=lpload();renderLP();renderMain()}catch(e){}try{mrecs=mload();renderManual();renderMain()}catch(e){}try{tcr=tcload();renderTC();renderMain()}catch(e){}try{ocr=ocload();renderOC()}catch(e){}}
 async function initStore(){
   try{if(window.claude&&claude.use){
     let ok=false;const t=setTimeout(()=>{if(!ok)fallback()},10000);
@@ -314,7 +363,7 @@ function openRec(id){const x=recs.find(r=>r.id==id);if(!x)return;const v=JSON.pa
 async function renderDash(){renderMain();try{fillSpl()}catch(e){}
   const q=($('q').value||'').toLowerCase(),now=new Date(),mk=d=>d.getFullYear()*12+d.getMonth();
   const L=[...recs].filter(x=>!x.draft).sort((a,b)=>b.ts-a.ts),tm=L.filter(x=>mk(new Date(x.ts))==mk(now)).length,sum=L.reduce((a,x)=>a+(x.sv||0),0),avg=L.length?L.reduce((a,x)=>a+(x.pct||0),0)/L.length*100:0;
-  $('store').textContent=db?'Shared with your team':'Saved on this device only';
+  $('store').textContent=db?'':'Saved on this device only';
   $('kp').innerHTML=[['Reports produced',L.length],['This month',tm],['Total monthly saving shown',m(sum)],['Average saving',n2(avg,1)+'%']].map(([k,x])=>`<div class="kpi"><span>${k}</span><b>${x}</b></div>`).join('');
   const mo=[];for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);mo.push([d.toLocaleString('en-MY',{month:'short'}),L.filter(x=>mk(new Date(x.ts))==mk(d)).length])}
   const mx=Math.max(1,...mo.map(x=>x[1]));
@@ -324,13 +373,28 @@ async function renderDash(){renderMain();try{fillSpl()}catch(e){}
   $('tbl').innerHTML=R.length?'<table><tr><th>Date</th><th>Client</th><th>Tariff</th><th>Scheme</th><th>Without solar</th><th>With solar</th><th>Saving / month</th><th>%</th><th>PIC</th><th>By</th><th></th></tr>'+R.map(x=>`<tr><td>${new Date(x.ts).toLocaleDateString('en-MY')}</td><td>${esc(x.name)}<br><span class="note">${esc(x.mon)}</span></td><td>${x.tariff=='tou'?'ToU':'Non-ToU'}</td><td>${x.scheme=='both'?'ATAP':x.scheme.toUpperCase()}</td><td>${m(x.base)}</td><td>${m(x.scheme=='nem'?x.nem:x.atap)}</td><td>${m(x.sv)}</td><td>${n2((x.pct||0)*100,1)}%</td><td>${esc(spic(x))||'–'}</td><td>${esc((ps[x.by]&&ps[x.by].name)||'–')}</td><td><button class="g" onclick="openRec('${esc(x.id)}')">Open</button> <button class="g" onclick="del('${esc(x.id)}')">Delete</button></td></tr>`).join('')+'</table>':'<p class="note">No saving reports yet. Create one under Saving Report – it is counted when you save or print it.</p>'}
 $('q').oninput=renderDash;
 function route(){
-  const h=(location.hash||'#dashboard').slice(1),view={dashboard:'dashboard',omdashboard:'omdash',om:'omdash',saving:'report',report:'report',issue:'issues',issues:'issues',analysis:'analysis',rectification:'rectify',rectify:'rectify',calendar:'calendar',engdashboard:'engdash',drawing:'engdash',submission:'submission',installation:'installation',loadprofile:'loadprofile',manual:'manual',tc:'tc',summary:'sumrep',dayreport:'dayrep'}[h]||'dashboard',
-  grp=['omdash','report','issues','analysis','rectify','calendar','dayrep'].includes(view)?'om':['engdash','submission','installation','loadprofile','manual','tc'].includes(view)?'drawing':'dashboard';
-  ['dashboard','omdash','report','issues','analysis','rectify','calendar','engdash','submission','installation','loadprofile','manual','tc','sumrep','dayrep'].forEach(k=>{$('v-'+k).hidden=k!=view});
+  const h=(location.hash||'#dashboard').slice(1),view={dashboard:'dashboard',omdashboard:'omdash',om:'omdash',saving:'report',report:'report',issue:'issues',issues:'issues',analysis:'analysis',rectification:'rectify',rectify:'rectify',calendar:'calendar',engdashboard:'engdash',drawing:'engdash',submission:'submission',installation:'installation',loadprofile:'loadprofile',manual:'manual',tc:'tc',summary:'sumrep',dayreport:'dayrep',admin:'admin',signin:'signin'}[h]||'dashboard',
+  grp=['omdash','report','issues','analysis','rectify','calendar','dayrep'].includes(view)?'om':['engdash','submission','installation','loadprofile','manual','tc'].includes(view)?'drawing':view=='admin'?'admin':view=='signin'?'signin':'dashboard';
+  {const A=window.authState;if(A){const go=A.block?(view!='signin'&&'#signin'):view=='signin'?'#'+A.home:(!A.allow.includes(grp)&&'#'+A.home);if(go&&go!=location.hash){location.replace(go);return}}}
+  ['dashboard','omdash','report','issues','analysis','rectify','calendar','engdash','submission','installation','loadprofile','manual','tc','sumrep','dayrep','admin','signin'].forEach(k=>{$('v-'+k).hidden=k!=view});
   $('omtabs').hidden=grp!='om';$('drtabs').hidden=grp!='drawing';
+  if(document.readyState=='loading')addEventListener('DOMContentLoaded',route,{once:true});
+  else [['omtabs','om'],['drtabs','drawing']].forEach(([id,g])=>{
+    const tb=$(id),sec=$('v-'+view);let dh=grp==g&&sec.querySelector('.dp>.dh');
+    if(!tb.home){tb.home=document.createComment(id);tb.before(tb.home)}
+    const ta=grp==g&&!dh&&tb.querySelector(`a[data-v="${view}"]`);
+    if(ta){const ph=document.createElement('div'),h=document.createElement('h1');ph.className='dp pgh';ph.innerHTML='<div class="dh"><div><span class="note">&nbsp;</span></div></div>';
+      h.textContent=ta.childNodes[0].textContent.trim();ph.firstChild.firstChild.prepend(h);sec.prepend(ph);sec.classList.add('hasph');dh=ph.firstChild}
+    // Title = the section (O&M / Engineering); subtitle = the tab that is open.
+    const tl=grp==g&&dh&&dh.querySelector('h1'),tn=grp==g&&tb.querySelector(`a[data-v="${view}"]`);
+    if(tl&&tn){tl.textContent=g=='om'?'O&M':'Engineering';let sb=tl.nextElementSibling;
+      if(!sb||!sb.classList.contains('psub')){sb=document.createElement('div');sb.className='psub';tl.after(sb)}sb.textContent=tn.childNodes[0].textContent.trim()}
+    if(dh)dh.after(tb);else tb.home.after(tb)});
   document.querySelectorAll('.side a').forEach(a=>a.classList.toggle('on',a.dataset.v==grp));
+  document.body.classList.toggle('signin',view=='signin');if(view=='signin'){$('silogo').src=LOGO;setTimeout(()=>{try{$('sistep1').hidden?$('siotp').focus():$('siph').focus()}catch(e){}})}
   document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v==view))}
-addEventListener('hashchange',route);route();initStore();
+document.documentElement.classList.add('authwait');
+addEventListener('hashchange',route);route();initStore();authInit();
 
 // ---- auto-read bill / generation with Claude ----
 const toBlob=u=>{const b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:'image/jpeg'})};
@@ -390,7 +454,7 @@ function rRender(){rPicsUI();
 <div class="sig"><div>Prepared by (${esc(v.rtech)||'technician'})</div><div>Customer acknowledgement</div></div>`}
 // storage
 const rload=()=>{try{return JSON.parse(localStorage.getItem('sar_rect')||'[]')}catch(e){return[]}},rlsave=()=>{try{localStorage.setItem('sar_rect',JSON.stringify(rects))}catch(e){}};
-function rectSub(){if(rsub||!db)return;rsub=1;db.collection('rectify').onSnapshot(s=>{rects=s.docs.map(d=>Object.assign({id:d.id},d.data()));renderRect()},()=>{});db.collection('issues').onSnapshot(s=>{tix=s.docs.map(d=>Object.assign({id:d.id},d.data()));renderIssues()},()=>{});db.collection('drawings').onSnapshot(s=>{drw=s.docs.map(d=>Object.assign({id:d.id},d.data()));renderDrw();renderMain()},()=>{});db.collection('loadprofiles').onSnapshot(s=>{lpr=s.docs.map(d=>Object.assign({id:d.id},d.data()));renderLP();renderMain()},()=>{});db.collection('manuals').onSnapshot(s=>{mrecs=s.docs.map(d=>Object.assign({id:d.id},d.data()));renderManual();renderMain()},()=>{});db.collection('tcjobs').onSnapshot(s=>{tcr=s.docs.map(d=>Object.assign({id:d.id},d.data()));renderTC();renderMain()},()=>{})}
+function rectSub(){if(rsub||!db)return;rsub=1;stvSub();auSub();db.collection('rectify').onSnapshot(s=>{rects=s.docs.map(d=>Object.assign({id:d.id},d.data()));renderRect()},()=>{});db.collection('issues').onSnapshot(s=>{tix=s.docs.map(d=>Object.assign({id:d.id},d.data()));renderIssues()},()=>{});db.collection('drawings').onSnapshot(s=>{drw=s.docs.map(d=>Object.assign({id:d.id},d.data()));renderDrw();renderMain()},()=>{});db.collection('loadprofiles').onSnapshot(s=>{lpr=s.docs.map(d=>Object.assign({id:d.id},d.data()));renderLP();renderMain()},()=>{});db.collection('manuals').onSnapshot(s=>{mrecs=s.docs.map(d=>Object.assign({id:d.id},d.data()));renderManual();renderMain()},()=>{});db.collection('tcjobs').onSnapshot(s=>{tcr=s.docs.map(d=>Object.assign({id:d.id},d.data()));renderTC();renderMain()},()=>{})}
 async function rSave(mode){
   const s=$('rst'),v=rread(),sub=mode=='submit';
   if(!v.rname&&!v.rissue){s.textContent='Fill in the site and issue first.';return false}
@@ -432,16 +496,16 @@ function xItems(k){
   if(k=='rect')return rects.filter(x=>!x.draft).map(x=>({ts:x.ts,ref:x.ref,name:x.site,detail:x.issue||'',status:x.status}));
   return[]}
 function xRange(){
-  const d=new Date(($('xdate').value||ld())+'T00:00:00');let a,b,l;
-  if(xp=='Daily'){a=new Date(d);b=new Date(d);b.setDate(b.getDate()+1);l=a.toLocaleDateString('en-MY')}
-  else if(xp=='Weekly'){a=new Date(d);a.setDate(a.getDate()-(a.getDay()+6)%7);b=new Date(a);b.setDate(b.getDate()+7);const e=new Date(b);e.setDate(e.getDate()-1);l=a.toLocaleDateString('en-MY')+' \u2013 '+e.toLocaleDateString('en-MY')}
-  else if(xp=='Monthly'){a=new Date(d.getFullYear(),d.getMonth(),1);b=new Date(d.getFullYear(),d.getMonth()+1,1);l=a.toLocaleString('en-MY',{month:'long',year:'numeric'})}
+  const d=new Date(($('xdate').value||ld())+'T00:00:00'),P=dayPer('xdate',xp);let a,b,l;
+  if(P=='Daily'){a=new Date(d);b=new Date(d);b.setDate(b.getDate()+1);l=a.toLocaleDateString('en-MY')}
+  else if(P=='Weekly'){a=new Date(d);a.setDate(a.getDate()-(a.getDay()+6)%7);b=new Date(a);b.setDate(b.getDate()+7);const e=new Date(b);e.setDate(e.getDate()-1);l=a.toLocaleDateString('en-MY')+' \u2013 '+e.toLocaleDateString('en-MY')}
+  else if(P=='Monthly'){a=new Date(d.getFullYear(),d.getMonth(),1);b=new Date(d.getFullYear(),d.getMonth()+1,1);l=a.toLocaleString('en-MY',{month:'long',year:'numeric'})}
   else{a=new Date(d.getFullYear(),0,1);b=new Date(d.getFullYear()+1,0,1);l=String(d.getFullYear())}
-  return{a:a.getTime(),b:b.getTime(),l}}
+  return{a:a.getTime(),b:b.getTime(),l,P}}
 let xdata=null;
 function xRender(){
-  if(!$('xdate').value)$('xdate').value=ld();
-  $('xper').innerHTML=['Daily','Weekly','Monthly','Yearly'].map(p=>`<button class="${p==xp?'':'g'}" onclick="xp='${p}';xRender()">${p}</button>`).join('');
+  dayShow('xdate');
+  $('xper').innerHTML=['Daily','Weekly','Monthly','Yearly'].map(p=>`<button class="${p==xp&&!$('xdate').value?'':'g'}" onclick="xp='${p}';$('xdate').value='';xRender()">${p}</button>`).join('');
   const r=xRange(),rows=[],det=[];
   SUBS.forEach(s=>{const k=s[3],dk=k=='submission'||k=='installation',it=xItems(k).filter(x=>x.ts>=r.a&&x.ts<r.b),c=t=>it.filter(x=>x.status==t).length,soon=SOON.includes(k),na=k=='saving'||soon||dk||k=='loadprofile'||k=='manual'||k=='tc';
     let tot=it.length,note=soon?'Coming soon':'';
@@ -452,7 +516,7 @@ function xRender(){
     rows.push({g:s[0],n:s[1],tot:soon?'\u2013':tot,o:na?'\u2013':c('Open'),mo:na?'\u2013':c('On monitoring'),c:na?'\u2013':c('Completed'),note});
     it.sort((a,b)=>a.ts-b.ts).forEach(x=>det.push([new Date(x.ts).toLocaleDateString('en-MY'),s[1],x.ref,x.name,x.detail,x.status]))});
   xdata={l:r.l,rows,det};
-  $('xrange').textContent=xp+' summary \u2013 '+r.l;
+  $('xrange').textContent=dayHead(r.P,r);
   $('xtbl').innerHTML='<table><tr><th>Sub-tab</th><th>Count</th><th>Open</th><th>On monitoring</th><th>Completed</th><th style="text-align:left">Detail</th></tr>'+rows.map(x=>`<tr><td>${x.g} \u203a ${x.n}</td><td><b>${x.tot}</b></td><td>${x.o}</td><td>${x.mo}</td><td>${x.c}</td><td style="text-align:left">${esc(x.note)}</td></tr>`).join('')+'</table>'}
 async function xCsv(){
   const g=await claude.use('downloads').catch(()=>null),mg=$('xmsg');
@@ -462,11 +526,11 @@ async function xCsv(){
   xdata.rows.forEach(x=>L.push([x.g+' > '+x.n,x.tot,x.o,x.mo,x.c,x.note].map(q).join(',')));
   L.push('',['Date','Sub-tab','Ref','Client / site','Detail','Status'].map(q).join(','));
   xdata.det.forEach(r=>L.push(r.map(q).join(',')));
-  try{await g.save({filename:'eternalgy-summary-'+xp.toLowerCase()+'-'+($('xdate').value||'')+'.csv',data:new Blob(['\ufeff'+L.join('\r\n')],{type:'text/csv'})});mg.textContent=''}
+  try{await g.save({filename:'eternalgy-summary-'+xRange().P.toLowerCase()+'-'+($('xdate').value||'')+'.csv',data:new Blob(['\ufeff'+L.join('\r\n')],{type:'text/csv'})});mg.textContent=''}
   catch(e){mg.textContent=e&&e.code=='declined'?'':'Could not save the file ('+((e&&(e.message||e.code))||'error')+').'}}
 $('xcard').addEventListener('input',e=>{e.stopPropagation();xRender()});
 function renderMain(){try{
-  $('mstore').textContent=db?'Shared with your team':'Saved on this device only';
+  $('mstore').textContent=db?'':'Saved on this device only';
   const card=s=>{const k=s[3],dk=k=='submission'||k=='installation',soon=SOON.includes(k);let n=soon?'\u2013':xItems(k).length,em=soon?'Coming soon':'Total';if(dk){const q=sm(drw.filter(x=>x.kind==k));n=q.r+q.c;em='Residential '+q.r+' \u00b7 C&I '+q.c}return `<a class="mod" href="${s[2]}"><span>${s[1]}</span><b>${n}</b><em>${em}</em></a>`};
   $('mom').innerHTML=SUBS.filter(s=>s[0]=='O&M').map(card).join('');$('mdr').innerHTML=SUBS.filter(s=>s[0]=='Engineering').map(card).join('');
   renderDrafts();xRender();renderEng();renderPic();if(!$('v-sumrep').hidden&&!window._sumBusy){window._sumBusy=1;try{sumRender()}finally{window._sumBusy=0}}}catch(e){}}
@@ -474,6 +538,10 @@ renderMain();
 
 // ---- site issue ----
 const IT={'No generation':'Urgent','Inverter fault':'Urgent','Leakage / safety / damage':'Urgent','Tripping':'Normal','Low generation':'Normal','Monitoring / app':'Low','Billing / TNB':'Low','Other':'Low'},IU={Urgent:'s3',Normal:'s2',Low:''},IS={Open:'s3','On monitoring':'s2',Completed:'s1'};
+const PG=10;
+function pager(n,pg,fn){const P=Math.ceil(n/PG);if(P<=1)return'';
+  return`<span class="pgr"><span class="note">${pg*PG+1}\u2013${Math.min(n,pg*PG+PG)} of ${n}</span><button class="g" ${pg>0?'':'disabled'} onclick="${fn}(-1)">\u2039 Prev</button><button class="g" ${pg<P-1?'':'disabled'} onclick="${fn}(1)">Next \u203a</button></span>`}
+function ipgGo(d){window.ipg=(window.ipg||0)+d;renderIssues()}
 const badge=(t,c)=>`<span class="stt ${c}">${esc(t)}</span>`;
 const iload=()=>{try{return JSON.parse(localStorage.getItem('sar_issues')||'[]')}catch(e){return[]}},ilsave=()=>{try{localStorage.setItem('sar_issues',JSON.stringify(tix))}catch(e){}};
 const urg=()=>$('idown').checked||$('isafe').checked?'Urgent':IT[$('itype').value];
@@ -519,16 +587,17 @@ function iRd(t){return t.status!='Completed'?null:(t.rdate||([...(t.log||[])].re
 function iAge(t){const e=t.status=='Completed'&&iRd(t)?iRd(t):Date.now();return Math.max(0,Math.floor((e-t.ts)/864e5))}
 async function renderIssues(){
   renderMain();try{isRender()}catch(e){}try{renderCal()}catch(e){}try{if(!$('v-dayrep').hidden)drRender()}catch(e){}
-  const L=[...tix].sort((a,b)=>b.ts-a.ts),q=($('iq').value||'').toLowerCase(),cnt=s=>L.filter(x=>x.status==s).length,ur=L.filter(x=>x.status!='Completed'&&x.urgency=='Urgent').length,op=L.filter(x=>x.status!='Completed'),avg=op.length?Math.round(op.reduce((a,x)=>a+iAge(x),0)/op.length):0;
+  const L=[...(window.ocxT||[])].sort((a,b)=>b.ts-a.ts),q=($('iq').value||'').toLowerCase(),cnt=s=>L.filter(x=>x.status==s).length,ur=L.filter(x=>x.status!='Completed'&&x.urgency=='Urgent').length,op=L.filter(x=>x.status!='Completed'),avg=op.length?Math.round(op.reduce((a,x)=>a+iAge(x),0)/op.length):0;
   const kp=[['Open',cnt('Open')],['On monitoring',cnt('On monitoring')],['Completed',cnt('Completed')],['Urgent (not completed)',ur]].map(([k,x])=>`<div class="kpi"><span>${k}</span><b>${x}</b></div>`).join('');
   $('iagl').innerHTML=[...new Set(tix.map(x=>x.agent).filter(Boolean))].sort().map(a=>`<option value="${esc(a)}">`).join('');
-  $('ik').innerHTML=kp;$('iok').innerHTML=kp;$('istore').textContent=db?'Shared with your team':'Saved on this device only';
+  $('ik').innerHTML=kp;$('iok').innerHTML=kp;$('istore').textContent=db?'':'Saved on this device only';
   $('ichips').innerHTML=['All','Open','On monitoring','Completed','Urgent'].map(f=>`<button class="${f==ifil?'':'g'}" onclick="ifil='${f}';renderIssues()">${f}</button>`).join('');
-  const base=L.filter(x=>(ifil=='All'||(ifil=='Urgent'?x.urgency=='Urgent'&&x.status!='Completed':x.status==ifil))&&(!q||(x.site+' '+x.no+' '+x.type).toLowerCase().includes(q))),R=base.filter(x=>ifty=='All'||x.type==ifty);
-  $('ityp').innerHTML=`<label style="display:inline-flex;flex-direction:row;align-items:center;gap:8px">Issue type <select style="width:auto;min-width:220px" onchange="ifty=this.value;renderIssues()">${['All',...Object.keys(IT)].map(t=>`<option value="${t}"${t==ifty?' selected':''}>${t=='All'?'All types':t} (${t=='All'?base.length:base.filter(x=>x.type==t).length})</option>`).join('')}</select></label> <span class="note">Showing ${R.length} ticket(s)</span>`;
+  const base=L.filter(x=>(ifil=='All'||(ifil=='Urgent'?x.urgency=='Urgent'&&x.status!='Completed':x.status==ifil))&&(!q||(x.site+' '+x.no+' '+x.type+' '+(x.other||'')+' '+(x.desc||'')).toLowerCase().includes(q))),R=base.filter(x=>ifty=='All'||x.type==ifty);
+  const ipk=ifil+'|'+ifty+'|'+q;if(ipk!=window.ipgKey){window.ipg=0;window.ipgKey=ipk}window.ipg=Math.min(window.ipg||0,Math.max(0,Math.ceil(R.length/PG)-1));
+  $('ityp').innerHTML=`<label style="display:inline-flex;flex-direction:row;align-items:center;gap:8px">Issue type <select style="width:auto;min-width:220px" onchange="ifty=this.value;renderIssues()">${['All',...Object.keys(IT)].map(t=>`<option value="${t}"${t==ifty?' selected':''}>${t=='All'?'All types':t} (${t=='All'?base.length:base.filter(x=>x.type==t).length})</option>`).join('')}</select></label> <span class="note">Showing ${R.length} ticket(s)${window.ocxErr?' \u00b7 Could not load support tickets: '+esc(window.ocxErr):''}</span>${pager(R.length,window.ipg,'ipgGo')}`;
   let ps={};try{const ids=[...new Set(R.map(x=>x.by).filter(Boolean))];if(user&&ids.length)ps=await user.profiles(ids)}catch(e){}
   const dt=ts=>ts?new Date(ts).toLocaleDateString('en-MY'):'\u2013';
-  $('itbl').innerHTML=R.length?'<table><tr><th>Ticket</th><th>Client / site</th><th>Address</th><th>Issue type</th><th>Urgency</th><th>Status</th><th>Issue date</th><th>Rectification date</th><th>Aging</th><th>Site visit</th><th>Logged by</th><th></th></tr>'+R.map(x=>{const ag=iAge(x),late=x.status!='Completed'&&ag>7;return `<tr><td>${esc(x.no)}${(x.hist&&x.hist.length)?' <span class="note">'+(x.hist.length+1)+' issues</span>':''}${x.backlog?' <span class="note">backlog</span>':''}</td><td style="text-align:left">${esc(x.site)}</td><td style="text-align:left">${esc(x.addr)||'\u2013'}</td><td>${esc(tyl(x))}</td><td>${badge(x.urgency,IU[x.urgency])}</td><td>${badge(x.status,IS[x.status])}</td><td>${dt(x.ts)}</td><td>${dt(iRd(x))}</td><td${late?' style="color:#b42318;font-weight:600"':''}>${ag} day(s)</td><td>${x.visit&&x.visit.d?x.visit.d.split('-').reverse().join('/')+'<br><span class="note">'+esc(x.visit.tech||'unassigned')+'</span>':'\u2013'}</td><td>${esc((ps[x.by]&&ps[x.by].name)||'\u2013')}</td><td><button class="g" onclick="iOpen('${esc(x.id)}')">Open</button></td></tr>`}).join('')+'</table>':'<p class="note">No tickets found.</p>';
+  $('itbl').innerHTML=R.length?'<table><tr><th>Client / Site</th><th>Address</th><th>System Size (kWp)</th><th>Inverter Size (kW)</th><th>Inverter Model</th><th>Issue Type</th><th>Issue Date</th><th>Rectification Date</th><th>Aging (days)</th><th>Site Visit</th><th>Agent</th><th>Picture</th></tr>'+R.slice(window.ipg*PG,window.ipg*PG+PG).map(x=>{const ag=iAge(x),late=x.status!='Completed'&&ag>7;return `<tr><td style="text-align:left">${esc(x.site)}</td><td style="text-align:left">${esc(x.addr)||'\u2013'}</td><td>${x.kwp?x.kwp:'\u2013'}</td><td>${x.invk?x.invk:'\u2013'}</td><td>${esc(x.invm)||'\u2013'}</td><td>${esc(tyl(x))}</td><td>${dt(x.ts)}</td><td>${dt(iRd(x))}</td><td${late?' style="color:#b42318;font-weight:600"':''}>${ag}</td><td class="svc">${x.hub?`<input type="date" required aria-label="Visit date" value="${esc(x.visit&&x.visit.d||'')}" onchange="svDate(this,'${esc(x.id)}')" onblur="if(!this.value)svEdit('${esc(x.id)}','',null)"><input class="svt" aria-label="Visit time" placeholder="Time e.g. 10:30" autocomplete="off" value="${esc(x.visit&&x.visit.tm||'')}"${x.visit&&x.visit.d?'':' disabled title="Pick a date first"'} onkeydown="if(event.key=='Enter')this.blur()" onchange="svTime(this,'${esc(x.id)}')">${x.visit&&x.visit.d?`<a href="javascript:void 0" class="note" style="display:block" onclick="vOpen('${esc(x.id)}')">${esc(x.visit.tech||'unassigned')}</a>`:''}`:x.visit&&x.visit.d?x.visit.d.split('-').reverse().join('/')+'<br><span class="note">'+esc(x.visit.tech||'unassigned')+'</span>':'\u2013'}</td><td>${esc(x.hub?x.agent||'\u2013':(ps[x.by]&&ps[x.by].name)||'\u2013')}</td><td>${x.hub?(x.pics.length?`<a class="gal" href="${esc(x.pics[0])}" target="_blank" rel="noopener" onclick="if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&event.button==0){event.preventDefault();galOpen('${esc(x.id)}')}" title="${x.pics.length} photo(s)" aria-label="${x.pics.length} photo(s)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg><b>${x.pics.length}</b></a>`:'<span class="note">read-only</span>'):`<button class="g" onclick="iOpen('${esc(x.id)}')">Open</button>`}</td></tr>`}).join('')+'</table>':'<p class="note">No tickets found.</p>';
   if(isel&&!$('idetail').hidden&&!document.activeElement.closest('#idetail'))renderDetail()}
 $('iq').oninput=renderIssues;
 if(!db&&!tix.length)tix=iload();
@@ -550,15 +619,24 @@ function rngOf(per,ds){
   else{a=new Date(d.getFullYear(),0,1);b=new Date(d.getFullYear()+1,0,1);l=String(d.getFullYear())}
   return{a:a.getTime(),b:b.getTime(),l}}
 function isData(){
-  if(!$('isdate').value)$('isdate').value=ld();
-  const r=rngOf(isp,$('isdate').value),inR=ts=>ts&&ts>=r.a&&ts<r.b,rp=iAll().filter(t=>inR(t.ts)),fx=iAll().filter(t=>inR(iRd(t))),c=(a,s)=>a.filter(t=>t.status==s).length;
+  const r=rngOf(isPer(),$('isdate').value),inR=ts=>ts&&ts>=r.a&&ts<r.b,A=[...(window.ocxT||[]),...(window.ocxDone||[])],rp=A.filter(t=>inR(t.ts)),fx=A.filter(t=>inR(iRd(t))),c=(a,s)=>a.filter(t=>t.status==s).length;
   const avg=fx.length?Math.round(fx.reduce((a,t)=>a+iAge(t),0)/fx.length*10)/10:0;
   const rows=Object.keys(IT).map(ty=>{const a=rp.filter(t=>t.type==ty);return{ty,rep:a.length,o:c(a,'Open'),mo:c(a,'On monitoring'),c:c(a,'Completed'),fix:fx.filter(t=>t.type==ty).length}});
   return{r,rp,fx,avg,rows,urg:rp.filter(t=>t.urgency=='Urgent').length}}
+function dmy(t){const d=new Date(t);return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()}
+// Summary day boxes: show the picked day as d/m/yyyy (empty = current period); ✕ clears it.
+function dayShow(id){const v=$(id).value;$(id+'dp').value=v?dmy(v+'T00:00:00'):'';$(id+'clr').hidden=!v}
+function dayClr(id){$(id).value='';$(id).dispatchEvent(new Event('input',{bubbles:true}))}
+// A day picked by hand gives that day only; the combined summary export keeps its own period.
+function dayPer(id,per){return $(id).value&&!window.isSumCalc?'Daily':per}
+// Heading text: "Daily Summary – 26/11/2026" or "<Period> summary – 1/11/2026 – 30/11/2026".
+function dayHead(per,r,dw,pw){return per=='Daily'?'Daily '+(dw||'Summary')+' \u2013 '+dmy(r.a):per+' '+(pw||'summary')+' \u2013 '+dmy(r.a)+' \u2013 '+dmy(r.b-864e5)}
+function isPer(){return dayPer('isdate',isp)}
+function isPick(){dayShow('isdate')}
 function isRender(){
-  const d=isData();
-  $('isper').innerHTML=['Weekly','Monthly','Yearly'].map(p=>`<button class="${p==isp?'':'g'}" onclick="isp='${p}';isRender()">${p}</button>`).join('');
-  $('isrange').textContent=isp+' summary \u2013 '+d.r.l;
+  const d=isData();isPick();
+  $('isper').innerHTML=['Weekly','Monthly','Yearly'].map(p=>`<button class="${p==isp&&!$('isdate').value?'':'g'}" onclick="isp='${p}';$('isdate').value='';isRender()">${p}</button>`).join('');
+  $('isrange').textContent=isPer()=='Daily'?'Daily Summary \u2013 '+dmy(d.r.a):isp+' summary \u2013 '+dmy(d.r.a)+' \u2013 '+dmy(d.r.b-864e5);
   $('iskp').innerHTML=[['Issues reported',d.rp.length],['Still open / on monitoring',d.rp.filter(t=>t.status!='Completed').length],['Rectified in period',d.fx.length],['Avg days to rectify',d.avg],['Urgent reported',d.urg]].map(([k,x])=>`<div class="kpi"><span>${k}</span><b>${x}</b></div>`).join('');
   const T=d.rows.reduce((a,x)=>({rep:a.rep+x.rep,o:a.o+x.o,mo:a.mo+x.mo,c:a.c+x.c,fix:a.fix+x.fix}),{rep:0,o:0,mo:0,c:0,fix:0});
   $('istbl').innerHTML='<table><tr><th>Issue type</th><th>Reported</th><th>Open</th><th>On monitoring</th><th>Completed</th><th>Rectified in period</th></tr>'+d.rows.map(x=>`<tr><td>${esc(x.ty)}</td><td>${x.rep}</td><td>${x.o}</td><td>${x.mo}</td><td>${x.c}</td><td>${x.fix}</td></tr>`).join('')+`<tr><td><b>Total</b></td><td><b>${T.rep}</b></td><td><b>${T.o}</b></td><td><b>${T.mo}</b></td><td><b>${T.c}</b></td><td><b>${T.fix}</b></td></tr></table>`}
@@ -567,12 +645,12 @@ async function isCsv(){
   const g=await claude.use('downloads').catch(()=>null),mg=$('ismsg');
   if(!g){mg.textContent='Download is not available here \u2013 use Print / Save as PDF.';return}
   const d=isData(),q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"',dt=ts=>ts?new Date(ts).toLocaleDateString('en-MY'):'',L=[];
-  L.push([isp+' site issue summary',d.r.l].map(q).join(','),[ 'Reported',d.rp.length,'Rectified',d.fx.length,'Avg days to rectify',d.avg].map(q).join(','),'',['Issue type','Reported','Open','On monitoring','Completed','Rectified in period'].map(q).join(','));
+  L.push([isPer()+' site issue summary',d.r.l].map(q).join(','),[ 'Reported',d.rp.length,'Rectified',d.fx.length,'Avg days to rectify',d.avg].map(q).join(','),'',['Issue type','Reported','Open','On monitoring','Completed','Rectified in period'].map(q).join(','));
   d.rows.forEach(x=>L.push([x.ty,x.rep,x.o,x.mo,x.c,x.fix].map(q).join(',')));
   L.push('',['Ticket','Client / site','Issue type','Urgency','Status','Issue date','Rectification date','Aging (days)','In period as'].map(q).join(','));
   const seen=new Set(),arr=[...d.rp,...d.fx].filter(t=>{const k=t.id+'#'+(t.hi||0);if(seen.has(k))return false;seen.add(k);return true});
   arr.sort((a,b)=>a.ts-b.ts).forEach(t=>L.push([t.no+(t.hi?' (issue '+t.hi+')':''),t.site,tyl(t),t.urgency,t.status,dt(t.ts),dt(iRd(t)),iAge(t),(d.rp.includes(t)&&d.fx.includes(t))?'Reported and rectified':d.rp.includes(t)?'Reported':'Rectified'].map(q).join(',')));
-  try{await g.save({filename:'site-issue-summary-'+isp.toLowerCase()+'-'+($('isdate').value||'')+'.csv',data:new Blob(['\ufeff'+L.join('\r\n')],{type:'text/csv'})});mg.textContent=''}
+  try{await g.save({filename:'site-issue-summary-'+isPer().toLowerCase()+'-'+($('isdate').value||'')+'.csv',data:new Blob(['\ufeff'+L.join('\r\n')],{type:'text/csv'})});mg.textContent=''}
   catch(e){mg.textContent=e&&e.code=='declined'?'':'Could not save the file ('+((e&&(e.message||e.code))||'error')+').'}}
 isRender();
 
@@ -615,7 +693,7 @@ async function iImport(){
 
 // ---- calendar: technician site visits ----
 let cm=new Date(),ctech='All',vid=null;cm=new Date(cm.getFullYear(),cm.getMonth(),1);
-const techs=()=>[...new Set(iAll().map(t=>t.visit&&t.visit.tech).filter(Boolean))].sort();
+const techs=()=>[...new Set(vAll().map(t=>t.visit&&t.visit.tech).filter(Boolean))].sort();
 function cNav(d){cm=new Date(cm.getFullYear(),cm.getMonth()+d,1);renderCal()}
 function cToday(){const n=new Date();cm=new Date(n.getFullYear(),n.getMonth(),1);renderCal()}
 function renderCal(){
@@ -623,25 +701,46 @@ function renderCal(){
   $('techlist').innerHTML=T.map(t=>`<option value="${esc(t)}">`).join('');
   $('ctitle').textContent=cm.toLocaleString('en-MY',{month:'long',year:'numeric'});
   const y=cm.getFullYear(),mo=cm.getMonth(),off=(new Date(y,mo,1).getDay()+6)%7,days=new Date(y,mo+1,0).getDate(),today=ld(),pad=n=>String(n).padStart(2,'0');
-  const vs=iAll().filter(t=>t.visit&&t.visit.d&&(ctech=='All'||t.visit.tech==ctech));
+  const vs=vAll().filter(t=>t.visit&&t.visit.d&&(ctech=='All'||t.visit.tech==ctech));
   let g='<div style="display:grid;grid-template-columns:repeat(7,minmax(110px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)">'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div style="background:var(--card);padding:6px;font-size:12px;color:var(--mut);text-align:center">${d}</div>`).join('');
   for(let i=0;i<off;i++)g+='<div style="background:var(--bg)"></div>';
   for(let d=1;d<=days;d++){const ds=y+'-'+pad(mo+1)+'-'+pad(d),ch=vs.filter(t=>t.visit.d==ds).sort((a,b)=>(a.visit.tm||'').localeCompare(b.visit.tm||'')).map(t=>{const done=t.status=='Completed',late=!done&&ds<today,bg=done?'#0f766e':late?'#b42318':'#f6d58e',fg=done||late?'#fff':'#1c1400';
-      return `<div onclick="iGo('${esc(t.id)}')" title="${esc(t.no+' \u2013 '+t.site+' \u2013 '+t.type)}" style="cursor:pointer;margin-top:3px;padding:2px 6px;border-radius:6px;font-size:11px;background:${bg};color:${fg};overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${t.visit.tm?esc(t.visit.tm)+' ':''}${t.visit.tech?esc(t.visit.tech)+' \u2013 ':''}${esc(t.site)}</div>`}).join('');
+      return `<div onclick="${t.hub?'vOpen':'iGo'}('${esc(t.id)}')" title="${esc(t.no+' \u2013 '+t.site+' \u2013 '+t.type)}" style="cursor:pointer;margin-top:3px;padding:2px 6px;border-radius:6px;font-size:11px;background:${bg};color:${fg};overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${t.visit.tm?esc(t.visit.tm)+' ':''}${t.visit.tech?esc(t.visit.tech)+' \u2013 ':''}${esc(t.site)}</div>`}).join('');
     g+=`<div style="background:var(--card);min-height:92px;padding:4px 6px;${ds==today?'outline:2px solid var(--acc);outline-offset:-2px':''}"><div style="font-size:12px;color:var(--mut);display:flex;justify-content:space-between">${d}${ch?`<a href="#dayreport" onclick="drGo('${ds}')" style="font-size:11px">Report</a>`:''}</div>${ch}</div>`}
-  $('cgrid').innerHTML=g+'</div><p class="note">Amber = scheduled, red = overdue, green = completed. Click a visit to open the ticket.</p>';
-  const U=tix.filter(t=>t.status!='Completed'&&!(t.visit&&t.visit.d)).sort((a,b)=>(a.urgency=='Urgent'?0:1)-(b.urgency=='Urgent'?0:1)||a.ts-b.ts);
-  $('cuns').innerHTML=U.length?'<table><tr><th>Ticket</th><th>Client / site</th><th>Issue type</th><th>Urgency</th><th>Aging</th><th></th></tr>'+U.map(t=>`<tr><td>${esc(t.no)}</td><td style="text-align:left">${esc(t.site)}</td><td>${esc(t.type)}</td><td>${badge(t.urgency,IU[t.urgency])}</td><td>${iAge(t)} day(s)</td><td><button onclick="vOpen('${esc(t.id)}')">Arrange visit</button></td></tr>`).join('')+'</table>':'<p class="note">All open issues have a site visit arranged.</p>'}
-function vOpen(id){const t=tix.find(x=>x.id==id);if(!t)return;vid=id;const v=t.visit||{};
+  $('cgrid').innerHTML=g+'</div><p class="note">Amber = scheduled, red = overdue, green = completed. Click a visit to change it.</p>';
+  const U=(window.ocxT||[]).filter(t=>!(t.visit&&t.visit.d)).sort((a,b)=>(a.urgency=='Urgent'?0:1)-(b.urgency=='Urgent'?0:1)||a.ts-b.ts);
+  window.cpg=Math.min(window.cpg||0,Math.max(0,Math.ceil(U.length/PG)-1));
+  $('cuns').innerHTML=U.length?`<div class="pgrow">${pager(U.length,window.cpg,'cpgGo')}</div><table><tr><th>Client / Site</th><th>Address</th><th>Issue Type</th><th>Urgency</th><th>Aging (days)</th><th></th></tr>`+U.slice(window.cpg*PG,window.cpg*PG+PG).map(t=>`<tr><td style="text-align:left">${esc(t.site)}</td><td style="text-align:left">${esc(t.addr)||'\u2013'}</td><td>${esc(tyl(t))}</td><td>${badge(t.urgency,IU[t.urgency])}</td><td>${iAge(t)}</td><td><button onclick="vOpen('${esc(t.id)}')">Arrange visit</button></td></tr>`).join('')+'</table>':'<p class="note">All pending support tickets have a site visit arranged.</p>'}
+function cpgGo(d){window.cpg=(window.cpg||0)+d;renderCal()}
+function vOpen(id){const t=tix.find(x=>x.id==id)||vAll().find(x=>x.id==id);if(!t)return;vid=id;const v=t.visit||{};
   $('vtk').textContent=t.no+' \u2013 '+t.site;$('vd').value=v.d||ld();$('vt').value=v.tm||'';$('vtech').value=v.tech||'';$('vnote').value=v.note||'';$('vact').value=v.act||'';$('vpart').value=v.parts||'';$('vmsg').textContent='';
   $('techlist').innerHTML=techs().map(x=>`<option value="${esc(x)}">`).join('');$('vform').hidden=false;location.hash='calendar';setTimeout(()=>$('vform').scrollIntoView({behavior:'smooth',block:'start'}),50)}
 async function vSave(){
-  const t=tix.find(x=>x.id==vid);if(!t)return;const d=$('vd').value,tm=$('vt').value,tech=$('vtech').value.trim(),note=$('vnote').value.trim(),act=$('vact').value.trim(),parts=$('vpart').value.trim();
+  const t=tix.find(x=>x.id==vid)||vAll().find(x=>x.id==vid);if(!t)return;const d=$('vd').value,tm=$('vt').value,tech=$('vtech').value.trim(),note=$('vnote').value.trim(),act=$('vact').value.trim(),parts=$('vpart').value.trim();
   if(!d){$('vmsg').textContent='Choose the visit date.';return}
+  if(t.hub)return stvSave(vid,{d,tm,tech,note,act,parts});
   try{await iPatch(vid,{visit:{d,tm,tech,note,act,parts},log:[...(t.log||[]),{t:Date.now(),by:me||'',s:t.status,n:'Site visit arranged: '+d.split('-').reverse().join('/')+(tm?' '+tm:'')+' \u2013 '+(tech||'technician not assigned')+(act?' \u2013 action: '+act:'')+(parts?' \u2013 spare part: '+parts:'')+(note?' \u2013 '+note:'')}]});$('vform').hidden=true}
   catch(e){$('vmsg').textContent='Could not save: '+(e.message||e.code||'error')}}
+// Read a typed time: 10:30, 10.30, 1030, 9, 2pm, 2:30 pm -> "HH:MM" (24-hour); '' clears; null if unreadable.
+function svParse(t){t=String(t||'').trim().toLowerCase().replace(/\s+/g,'');if(!t)return'';
+  const m=t.match(/^(\d{1,2})(?:[:.]?(\d{2}))?(am|pm|a|p)?$/);if(!m)return null;let h=+m[1];const mi=+(m[2]||0),ap=m[3]?m[3][0]:'';
+  if(ap){if(h<1||h>12)return null;if(ap=='p'&&h<12)h+=12;if(ap=='a'&&h==12)h=0}
+  if(h>23||mi>59)return null;return String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0')}
+function svTime(el,id){const v=svParse(el.value);if(v===null){alert('Type the time like 10:30, 1030 or 2pm.');el.value=(window.stv[id]||{}).tm||'';return}el.value=v;svEdit(id,null,v)}
+function svDate(el,id){const v=el.value;if(v&&+v.slice(0,4)>=2000){const tm=el.parentElement.querySelector('.svt');if(tm){tm.disabled=false;tm.removeAttribute('title')}svEdit(id,v,null)}}
+async function svEdit(id,d,tm){
+  const cur=Object.assign({},window.stv[id]||{});delete cur.by;delete cur.ts;
+  if(d!==null){if(!d){if(!cur.d)return;return stvSave(id,null,1)}cur.d=d}
+  if(tm!==null)cur.tm=tm;if(!cur.d)return;
+  if(!await stvSave(id,cur,1))alert('Could not save the site visit: '+$('vmsg').textContent)}
+async function stvSave(id,v,quiet){
+  try{if(db){if(v)await db.doc('stvisits/'+id).set(Object.assign({by:me||'',ts:Date.now()},v));else await db.doc('stvisits/'+id).delete()}
+    else{if(v)window.stv[id]=v;else delete window.stv[id];try{localStorage.setItem('sar_stv',JSON.stringify(window.stv))}catch(e){}}
+    if(v)window.stv[id]=v;else delete window.stv[id];stApply();$('vform').hidden=true;if(quiet)bgRender();else renderIssues();return true}
+  catch(e){$('vmsg').textContent='Could not save: '+(e.message||e.code||'error');return false}}
 async function vRemove(){
-  const t=tix.find(x=>x.id==vid);if(!t)return;
+  const t=tix.find(x=>x.id==vid)||vAll().find(x=>x.id==vid);if(!t)return;
+  if(t.hub)return stvSave(vid,null);
   try{await iPatch(vid,{visit:{d:'',tm:'',tech:'',note:'',act:'',parts:''},log:[...(t.log||[]),{t:Date.now(),by:me||'',s:t.status,n:'Site visit removed'}]});$('vform').hidden=true}
   catch(e){$('vmsg').textContent='Could not save: '+(e.message||e.code||'error')}}
 $('vform').addEventListener('input',e=>e.stopPropagation());$('vform').addEventListener('change',e=>e.stopPropagation());
@@ -706,9 +805,8 @@ renderDrw();renderMain();
 
 // ---- engineering dashboard ----
 function eData(){
-  if(!$('edate').value)$('edate').value=ld();
-  const z=n=>String(n).padStart(2,'0'),r=rngOf(ep,$('edate').value),E=drw.filter(x=>{const t=dts(x.date);return t>=r.a&&t<r.b}),bk=[];
-  if(ep=='Yearly'){const y=new Date(r.a).getFullYear();for(let m=1;m<=12;m++){const key=y+'-'+z(m);bk.push({l:new Date(y,m-1,1).toLocaleString('en-MY',{month:'short'}),f:x=>x.date.startsWith(key)})}}
+  const P=dayPer('edate',ep),z=n=>String(n).padStart(2,'0'),r=rngOf(P,$('edate').value),E=drw.filter(x=>{const t=dts(x.date);return t>=r.a&&t<r.b}),bk=[];
+  if(P=='Yearly'){const y=new Date(r.a).getFullYear();for(let m=1;m<=12;m++){const key=y+'-'+z(m);bk.push({l:new Date(y,m-1,1).toLocaleString('en-MY',{month:'short'}),f:x=>x.date.startsWith(key)})}}
   else{const d=new Date(r.a);while(d.getTime()<r.b){const key=ld(d);bk.push({l:key.split('-').reverse().slice(0,2).join('/'),f:x=>x.date==key});d.setDate(d.getDate()+1)}}
   const rows=bk.map(b=>{const a=E.filter(b.f),s=sm(a.filter(x=>x.kind=='submission')),i=sm(a.filter(x=>x.kind=='installation'));return{l:b.l,sr:s.r,sc:s.c,ir:i.r,ic:i.c}});
   return{r,rows,sub:sm(E.filter(x=>x.kind=='submission')),ins:sm(E.filter(x=>x.kind=='installation')),lp:lpr.filter(x=>{const t=dts(x.inst||x.date);return t>=r.a&&t<r.b})}}
@@ -716,10 +814,10 @@ function renderEng(){
   const now=new Date(),z=n=>String(n).padStart(2,'0'),today=ld(now),mon=new Date(now);mon.setDate(mon.getDate()-(mon.getDay()+6)%7);const w0=ld(mon),sun=new Date(mon);sun.setDate(sun.getDate()+6);const w1=ld(sun),ym0=now.getFullYear()+'-'+z(now.getMonth()+1),yr=String(now.getFullYear());
   const card=(l,a,lp)=>{const s=sm(a),u=sm(a.filter(x=>x.kind=='submission')),n=sm(a.filter(x=>x.kind=='installation'));return `<div class="kpi"><span>${l}</span><b>${s.r+s.c}</b><div class="note">Residential ${s.r} \u00b7 C&amp;I ${s.c}</div><div class="note">Submission ${u.r+u.c} \u00b7 Installation ${n.r+n.c}</div><div class="note">Load profile ${lp.length}</div></div>`};
   $('ekp').innerHTML=card('Today',drw.filter(x=>x.date==today),lpr.filter(x=>(x.inst||x.date)==today))+card('This week',drw.filter(x=>x.date>=w0&&x.date<=w1),lpr.filter(x=>{const d=x.inst||x.date;return d>=w0&&d<=w1}))+card('This month',drw.filter(x=>x.date.startsWith(ym0)),lpr.filter(x=>(x.inst||x.date).startsWith(ym0)))+card('This year',drw.filter(x=>x.date.startsWith(yr)),lpr.filter(x=>(x.inst||x.date).startsWith(yr)));
-  $('estore').textContent=db?'Shared with your team':'Saved on this device only';
+  $('estore').textContent=db?'':'Saved on this device only';
   const d=eData();
-  $('eper').innerHTML=['Daily','Weekly','Monthly','Yearly'].map(p=>`<button class="${p==ep?'':'g'}" onclick="ep='${p}';renderEng()">${p}</button>`).join('');
-  $('erange').textContent=ep+' summary \u2013 '+d.r.l;
+  dayShow('edate');$('eper').innerHTML=['Daily','Weekly','Monthly','Yearly'].map(p=>`<button class="${p==ep&&!$('edate').value?'':'g'}" onclick="ep='${p}';$('edate').value='';renderEng()">${p}</button>`).join('');
+  $('erange').textContent=dayHead(dayPer('edate',ep),d.r);
   const all={r:d.sub.r+d.ins.r,c:d.sub.c+d.ins.c},line=(n,s)=>`<tr><td>${n}</td><td>${s.r}</td><td>${s.c}</td><td><b>${s.r+s.c}</b></td></tr>`;
   $('etbl').innerHTML='<table><tr><th>Drawing</th><th>Residential</th><th>C&amp;I</th><th>Total</th></tr>'+line('Submission Drawing',d.sub)+line('Installation Drawing',d.ins)+`<tr><td><b>Overall</b></td><td><b>${all.r}</b></td><td><b>${all.c}</b></td><td><b>${all.r+all.c}</b></td></tr></table>`;
   const lpc=s=>d.lp.filter(x=>lStat(x)==s).length;
@@ -729,16 +827,16 @@ function renderEng(){
   const mx=Math.max(1,...d.rows.map(x=>x.sr+x.sc+x.ir+x.ic));
   $('echart').innerHTML=d.rows.length>1?`<div style="display:flex;gap:3px;align-items:flex-end;min-width:${Math.min(900,d.rows.length*22)}px">${d.rows.map(x=>{const rs=x.sr+x.ir,cs=x.sc+x.ic;return `<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center" title="${x.l}: Residential ${rs}, C&I ${cs}"><span style="font-size:10px">${rs+cs||''}</span><div style="width:100%;height:${Math.round(cs/mx*90)}px;background:#0f766e"></div><div style="width:100%;height:${Math.round(rs/mx*90)}px;background:#d98e00"></div><span style="font-size:10px;color:var(--mut)">${x.l}</span></div>`}).join('')}</div><p class="note"><span style="color:#d98e00">\u25a0</span> Residential &nbsp; <span style="color:#0f766e">\u25a0</span> C&amp;I</p>`:'';
   const R=d.rows.filter(x=>x.sr+x.sc+x.ir+x.ic);
-  $('ebrk').innerHTML=R.length&&d.rows.length>1?`<table><tr><th>${ep=='Yearly'?'Month':'Date'}</th><th>Submission<br>Residential</th><th>Submission<br>C&amp;I</th><th>Installation<br>Residential</th><th>Installation<br>C&amp;I</th><th>Total</th></tr>`+R.map(x=>`<tr><td>${x.l}</td><td>${x.sr}</td><td>${x.sc}</td><td>${x.ir}</td><td>${x.ic}</td><td><b>${x.sr+x.sc+x.ir+x.ic}</b></td></tr>`).join('')+`<tr><td><b>Total</b></td><td><b>${d.sub.r}</b></td><td><b>${d.sub.c}</b></td><td><b>${d.ins.r}</b></td><td><b>${d.ins.c}</b></td><td><b>${all.r+all.c}</b></td></tr></table>`:(d.rows.length>1?'<p class="note">No drawings logged in this period.</p>':'')}
+  $('ebrk').innerHTML=R.length&&d.rows.length>1?`<table><tr><th>${dayPer('edate',ep)=='Yearly'?'Month':'Date'}</th><th>Submission<br>Residential</th><th>Submission<br>C&amp;I</th><th>Installation<br>Residential</th><th>Installation<br>C&amp;I</th><th>Total</th></tr>`+R.map(x=>`<tr><td>${x.l}</td><td>${x.sr}</td><td>${x.sc}</td><td>${x.ir}</td><td>${x.ic}</td><td><b>${x.sr+x.sc+x.ir+x.ic}</b></td></tr>`).join('')+`<tr><td><b>Total</b></td><td><b>${d.sub.r}</b></td><td><b>${d.sub.c}</b></td><td><b>${d.ins.r}</b></td><td><b>${d.ins.c}</b></td><td><b>${all.r+all.c}</b></td></tr></table>`:(d.rows.length>1?'<p class="note">No drawings logged in this period.</p>':'')}
 $('esum').addEventListener('input',e=>{e.stopPropagation();renderEng()});
 async function eCsv(){
   const g=await claude.use('downloads').catch(()=>null),mg=$('emsg');
   if(!g){mg.textContent='Download is not available here \u2013 use Print / Save as PDF.';return}
-  const d=eData(),q=v=>'"'+String(v).replace(/"/g,'""')+'"',L=[[ep+' engineering drawing summary',d.r.l].map(q).join(','),'',['Drawing','Residential','C&I','Total'].map(q).join(',')];
+  const d=eData(),q=v=>'"'+String(v).replace(/"/g,'""')+'"',L=[[dayPer('edate',ep)+' engineering drawing summary',d.r.l].map(q).join(','),'',['Drawing','Residential','C&I','Total'].map(q).join(',')];
   L.push(['Submission Drawing',d.sub.r,d.sub.c,d.sub.r+d.sub.c].map(q).join(','),['Installation Drawing',d.ins.r,d.ins.c,d.ins.r+d.ins.c].map(q).join(','),['Overall',d.sub.r+d.ins.r,d.sub.c+d.ins.c,d.sub.r+d.ins.r+d.sub.c+d.ins.c].map(q).join(','),'',[ep=='Yearly'?'Month':'Date','Submission Residential','Submission C&I','Installation Residential','Installation C&I','Total'].map(q).join(','));
   d.rows.forEach(x=>L.push([x.l,x.sr,x.sc,x.ir,x.ic,x.sr+x.sc+x.ir+x.ic].map(q).join(',')));
   const lc=s=>d.lp.filter(x=>lStat(x)==s).length;L.push('',['Load Profile','Total','Open','In progress','Completed'].map(q).join(','),['Jobs in this period',d.lp.length,lc('Open'),lc('In progress'),lc('Completed')].map(q).join(','));
-  try{await g.save({filename:'engineering-summary-'+ep.toLowerCase()+'-'+$('edate').value+'.csv',data:new Blob(['\ufeff'+L.join('\r\n')],{type:'text/csv'})});mg.textContent=''}
+  try{await g.save({filename:'engineering-summary-'+dayPer('edate',ep).toLowerCase()+'-'+$('edate').value+'.csv',data:new Blob(['\ufeff'+L.join('\r\n')],{type:'text/csv'})});mg.textContent=''}
   catch(e){mg.textContent=e&&e.code=='declined'?'':'Could not save the file.'}}
 renderEng();
 
@@ -756,12 +854,27 @@ function devOpts(sel,i,e,skip){return '<option value=""></option>'+DEV.map(d=>`<
 const lKeys=['lpc','lpg','lpp','lpk','lpi','lpx','lpa','lpn','lpid','lpdd','lppic'];
 function lView(v){lview=v;$('lviewlist').hidden=v!='list';$('lviewcal').hidden=v!='cal';$('lvl').className=v=='list'?'':'g';$('lvc').className=v=='cal'?'':'g';if(v=='cal')renderLCal()}
 function lNew(){lid=null;$('lht').textContent='New load profile request';lKeys.forEach(k=>$(k).value='');$('lpdv').innerHTML=devOpts('');
-  let ag='';try{ag=localStorage.getItem('sar_agent')||''}catch(e){}$('lpg').value=ag;$('lpmsg').textContent='';$('lpdel').hidden=true;lView('list');$('lform').hidden=false;$('lform').scrollIntoView({behavior:'smooth',block:'start'})}
+  let ag='';try{ag=localStorage.getItem('sar_agent')||''}catch(e){}$('lpg').value=ag;$('lpmsg').textContent='';$('lclink').textContent='';window.lcR=[];$('lpdel').hidden=true;lView('list');$('lform').hidden=false;$('lform').scrollIntoView({behavior:'smooth',block:'start'})}
 function lOpen(id){const x=lpr.find(r=>r.id==id);if(!x)return;lid=id;$('lht').textContent='Edit request \u2013 '+x.client;
   $('lpc').value=x.client;$('lpg').value=x.agent||'';$('lpp').value=x.phase||'';$('lpk').value=x.kwp||'';$('lpi').value=x.inv||'';$('lpx').value=x.act||'';$('lpa').value=x.addr||'';$('lpn').value=x.note||'';
   $('lpid').value=x.inst||'';$('lppic').value=x.pic||'';$('lpdd').value=x.dism||'';$('lpdv').innerHTML=devOpts(x.dev||'',x.inst,x.dism,id);
-  $('lpmsg').textContent='';$('lpdel').hidden=false;$('lform').hidden=false;$('lform').scrollIntoView({behavior:'smooth',block:'start'})}
+  $('lpmsg').textContent='';$('lclink').textContent='';window.lcR=[];$('lpdel').hidden=false;$('lform').hidden=false;$('lform').scrollIntoView({behavior:'smooth',block:'start'})}
 async function lPatch(id,f){if(db)await db.doc('loadprofiles/'+id).update(f);else{const x=lpr.find(r=>r.id==id);if(x){Object.assign(x,f);lpsave();renderLP();renderMain()}}}
+// Client name: search prod_main customers (read-only); Enter fills agent, phase, system, inverter and address.
+let lcT=null;window.lcR=[];
+function lcType(){clearTimeout(lcT);const v=$('lpc').value.trim();if(v.length<2){window.lcR=[];$('lclink').textContent='';return}
+  lcT=setTimeout(()=>lcSearch(v),300)}
+async function lcSearch(v){try{const r=await fetch('/api/pm-customers?q='+encodeURIComponent(v),{cache:'no-store'}),j=await r.json();if(!r.ok||j.error)throw new Error(j.error||'HTTP '+r.status);
+    if($('lpc').value.trim()!=v)return;window.lcR=j.rows||[];const n=window.lcR.length;
+    $('lclink').textContent=n==1?'Press Enter to fill from prod_main: '+window.lcR[0].name:n?(n>=20?'20+':n)+' prod_main customers match – type more, or press Enter to see them.':'No prod_main customer matches – the name will be saved as typed.'}
+  catch(e){window.lcR=[];$('lclink').textContent='Could not search prod_main: '+(e.message||e)}}
+async function lcEnter(){const v=$('lpc').value.trim();if(v.length<2)return;clearTimeout(lcT);await lcSearch(v);const R=window.lcR;
+  if(R.length==1)return lcUse(0);
+  if(R.length)$('lclink').innerHTML='Pick the customer: '+R.map((c,i)=>`<button class="g" style="margin:3px 4px 0 0;padding:4px 8px;font-size:12px" onclick="lcUse(${i})">${esc(c.name)}${c.addr?' · '+esc(c.addr.split(',').slice(-2).join(',').trim()):''}${c.kwp?' · '+(+c.kwp)+' kWp':''}</button>`).join('')}
+function lcUse(i){const c=window.lcR[i];if(!c)return;const set=(k,v)=>{if(v!=null&&v!=='')$(k).value=v};
+  $('lpc').value=c.name;set('lpg',c.agent);set('lpk',c.kwp==null?null:+c.kwp);set('lpi',c.inv_kw==null?null:+c.inv_kw);set('lpa',c.addr);
+  const m=c.inv_model||'';if(/\[3P\]/i.test(m))$('lpp').value='Three phase';else if(/\[1P\]/i.test(m))$('lpp').value='Single phase';
+  $('lclink').textContent='Filled from prod_main'+(m?' · inverter '+m:'')+'. Check and complete the rest.';window.lcR=[c]}
 async function lSave(){
   const c=$('lpc').value.trim(),mg=$('lpmsg');if(!c){mg.textContent='Enter the client name.';return}
   const n=k=>parseFloat($(k).value)||0,dev=$('lpdv').value,inst=$('lpid').value,dism=inst?($('lpdd').value||add4(inst)):$('lpdd').value;
@@ -972,25 +1085,24 @@ function picEvents(){
   recs.filter(x=>!x.draft).forEach(x=>ev.push({name:spic(x),k:'sav',n:1,ts:x.ts,who:x.name,det:'Saving '+m(x.sv)+' / month'}));
   drw.forEach(x=>ev.push({name:x.pic,k:x.kind=='submission'?'sub':'ins',n:(x.res||0)+(x.ci||0),ts:dts(x.date),who:'',det:'Residential '+(x.res||0)+' \u00b7 C&I '+(x.ci||0)+(x.note?' \u2013 '+x.note:'')}));
   lpr.forEach(x=>ev.push({name:x.pic,k:'lp',n:1,ts:dts(x.inst||x.date),who:x.client,det:[x.dev,x.inst?'install '+fm(x.inst):'',x.dism?'dismantle '+fm(x.dism):''].filter(Boolean).join(' \u00b7 ')}));
-  iAll().forEach(x=>{if(x.visit&&x.visit.d)ev.push({name:x.visit.tech,k:'visit',n:1,ts:dts(x.visit.d),who:x.site,det:x.no+' \u00b7 '+x.type+(x.visit.tm?' \u00b7 '+x.visit.tm:'')})});
+  vAll().forEach(x=>{if(x.visit&&x.visit.d)ev.push({name:x.visit.tech,k:'visit',n:1,ts:dts(x.visit.d),who:x.site,det:x.no+' \u00b7 '+x.type+(x.visit.tm?' \u00b7 '+x.visit.tm:'')})});
   rects.filter(x=>!x.draft).forEach(x=>{const v=pj(x),d=v.rcomp||v.ratt||v.rrep;ev.push({name:v.rtech,k:'rect',n:1,ts:d?dts(d):x.ts,who:v.rname||x.site,det:(v.rno||'')+(v.rissue?' \u00b7 '+v.rissue.slice(0,80):'')})});
   mrecs.filter(x=>!x.draft).forEach(x=>{const v=pj(x);ev.push({name:v.mpic,k:'man',n:1,ts:x.ts,who:v.mname||x.name,det:(x.ref||'')+' \u00b7 '+(x.type||'On-Grid System')})});
   tcr.filter(x=>!x.draft).forEach(x=>ev.push({name:x.pic,k:'tc',n:1,ts:dts(x.date),who:x.client,det:[x.kwp?x.kwp+' kWp':'',x.inv,x.status].filter(Boolean).join(' \u00b7 ')}));
   ev.forEach(e=>{e.name=(e.name||'').trim()||'Not recorded'});
   return ev}
 function picData(){
-  if(!$('pdate').value)$('pdate').value=ld();
-  const r=rngOf(pp,$('pdate').value),all=picEvents(),inR=all.filter(e=>e.ts>=r.a&&e.ts<r.b),M=new Map();
+  const r=rngOf(dayPer('pdate',pp),$('pdate').value),all=picEvents(),inR=all.filter(e=>e.ts>=r.a&&e.ts<r.b),M=new Map();
   inR.forEach(e=>{const key=e.name.toLowerCase();let o=M.get(key);if(!o){o={name:e.name,sav:0,sub:0,ins:0,lp:0,tc:0,visit:0,rect:0,man:0};M.set(key,o)}o[e.k]+=e.n});
   const nr=s=>s=='Not recorded'?1:0,rows=[...M.values()].map(o=>Object.assign(o,{tot:PCOL.reduce((a,c)=>a+o[c[0]],0)})).sort((a,b)=>nr(a.name)-nr(b.name)||b.tot-a.tot||a.name.localeCompare(b.name));
   const names=[...new Map(all.map(e=>[e.name.toLowerCase(),e.name])).values()].sort((a,b)=>nr(a)-nr(b)||a.localeCompare(b));
   return{r,rows,names,inR}}
 function renderPic(){
   const d=picData();
-  $('pper').innerHTML=['Weekly','Monthly','Yearly'].map(p=>`<button class="${p==pp?'':'g'}" onclick="pp='${p}';renderPic()">${p}</button>`).join('');
+  dayShow('pdate');$('pper').innerHTML=['Weekly','Monthly','Yearly'].map(p=>`<button class="${p==pp&&!$('pdate').value?'':'g'}" onclick="pp='${p}';$('pdate').value='';renderPic()">${p}</button>`).join('');
   $('ppic').innerHTML=['All',...d.names].map(n=>`<option value="${esc(n)}"${n.toLowerCase()==ppv.toLowerCase()?' selected':''}>${n=='All'?'All PICs':esc(n)}</option>`).join('');
   const one=ppv!='All',key=ppv.toLowerCase();
-  $('prange').textContent=pp+' PIC work \u2013 '+(one?ppv+' \u2013 ':'')+d.r.l;
+  $('prange').textContent=(one?ppv+' \u2013 ':'')+dayHead(dayPer('pdate',pp),d.r,'PIC Work','PIC work');
   const T=PCOL.map(c=>d.rows.reduce((a,o)=>a+o[c[0]],0));
   if(!one){
     $('ptbl').innerHTML=d.rows.length?'<table><tr><th style="text-align:left">PIC</th>'+PCOL.map(c=>`<th>${c[1].replace('&','&amp;')}</th>`).join('')+'<th>Total</th></tr>'+d.rows.map(o=>`<tr><td style="text-align:left">${esc(o.name)}</td>${PCOL.map(c=>`<td>${o[c[0]]||'\u2013'}</td>`).join('')}<td><b>${o.tot}</b></td></tr>`).join('')+`<tr><td><b>Total</b></td>${T.map(x=>`<td><b>${x}</b></td>`).join('')}<td><b>${T.reduce((a,b)=>a+b,0)}</b></td></tr></table><p class="note">Choose a PIC in the list above to see that person's work item by item. Drawings are counted by the number of drawings. The other columns count jobs, visits or reports.</p>`:'<p class="note">No work with a PIC recorded in this period.</p>';return}
@@ -1004,7 +1116,7 @@ async function pCsv(){
   d.rows.filter(o=>!one||o.name.toLowerCase()==key).forEach(o=>L.push([o.name,...PCOL.map(c=>o[c[0]]),o.tot].map(q).join(',')));
   L.push('',['PIC','Date','Work','Client / site','Count','Detail'].map(q).join(','));
   d.inR.filter(e=>!one||e.name.toLowerCase()==key).sort((a,b)=>a.name.localeCompare(b.name)||a.ts-b.ts).forEach(e=>L.push([e.name,new Date(e.ts).toLocaleDateString('en-MY'),PLAB[e.k],e.who,e.n,e.det].map(q).join(',')));
-  try{await g.save({filename:'pic-work-'+pp.toLowerCase()+'-'+(one?ppv.replace(/\W+/g,'-')+'-':'')+$('pdate').value+'.csv',data:new Blob(['\ufeff'+L.join('\r\n')],{type:'text/csv'})});mg.textContent=''}
+  try{await g.save({filename:'pic-work-'+dayPer('pdate',pp).toLowerCase()+'-'+(one?ppv.replace(/\W+/g,'-')+'-':'')+$('pdate').value+'.csv',data:new Blob(['\ufeff'+L.join('\r\n')],{type:'text/csv'})});mg.textContent=''}
   catch(e){mg.textContent=e&&e.code=='declined'?'':'Could not save the file.'}}
 renderPic();
 
@@ -1137,7 +1249,7 @@ let sp='Monthly';
 function sumCalc(){
   const per=sp,ds=$('sdate').value||ld(),sv={xp,pp,ep,isp,x:$('xdate').value,p:$('pdate').value,e:$('edate').value,i:$('isdate').value,pv:ppv};
   xp=pp=ep=isp=per;$('xdate').value=$('pdate').value=$('edate').value=$('isdate').value=ds;ppv='All';
-  let R={};try{xRender();R={X:xdata,P:picData(),E:eData(),I:isData()}}finally{
+  let R={};window.isSumCalc=1;try{xRender();R={X:xdata,P:picData(),E:eData(),I:isData()}}finally{window.isSumCalc=0;
     xp=sv.xp;pp=sv.pp;ep=sv.ep;isp=sv.isp;$('xdate').value=sv.x;$('pdate').value=sv.p;$('edate').value=sv.e;$('isdate').value=sv.i;ppv=sv.pv;
     try{xRender();renderPic();renderEng();isRender()}catch(e){}}
   return R}
@@ -1170,7 +1282,7 @@ if(location.hash=='#summary')sumRender();
 function drGo(ds){$('drdate').value=ds||ld()}
 function drRender(){
   const ds=$('drdate').value||ld();$('drdate').value=ds;
-  const E=s=>esc(s)||'\u2014',all=iAll().filter(t=>t.visit&&t.visit.d==ds),techs=[...new Set(all.map(t=>t.visit.tech||'Unassigned'))].sort(),cur=$('drtech').value||'All';
+  const E=s=>esc(s)||'\u2014',all=vAll().filter(t=>t.visit&&t.visit.d==ds),techs=[...new Set(all.map(t=>t.visit.tech||'Unassigned'))].sort(),cur=$('drtech').value||'All';
   $('drtech').innerHTML=['All',...techs].map(t=>`<option value="${esc(t)}"${t==cur?' selected':''}>${t=='All'?'All technicians':esc(t)}</option>`).join('');
   const sel=techs.includes(cur)?cur:'All';$('drtech').value=sel;
   const L=all.filter(t=>sel=='All'||(t.visit.tech||'Unassigned')==sel),by={};
@@ -1213,4 +1325,138 @@ async function iReopen(){
   try{await iPatch(ireid,{hist:[...(t.hist||[]),snap],type,other,desc,urgency,status:'Open',rdate:null,ts:back?dts(d):now,backlog:back,visit:{d:'',tm:'',tech:'',note:'',act:'',parts:''},pics:[],log:[...(t.log||[]),{t:now,by:me||'',s:'Open',n:'New issue reopened under this ticket: '+type+(other?' \u2013 '+other:'')}]});
     $('ire').hidden=true;await renderDetail()}
   catch(e){mg.textContent='Could not save: '+(e.message||e.code||'error')}}
-</script></body></html>
+// ---- O&M Schedule: pending support tickets from prod_main (public.support_ticket), read-only via /api/om-schedule ----
+const OCXS={'unread':['Unread','s3'],'read by support':['Read by support','s2'],'processing':['Processing','s1']};
+const ocxUrl=u=>{u=String(u||'').trim();return u.startsWith('//')?'https:'+u:u};
+// Same pending support tickets, in the shape of the site-issue ticket list above (read-only).
+const OCXTY=[[/inverter|micro/i,'Inverter fault'],[/no gen|not gen|zero|0 ?kwh|not working|no power|no output/i,'No generation'],[/low gen|low output|low production|drop/i,'Low generation'],[/trip/i,'Tripping'],[/leak|safety|damage|burn|crack|broken|fire|spark|smoke/i,'Leakage / safety / damage'],[/app|monitor|wifi|wi-fi|online|offline|dongle|data/i,'Monitoring / app'],[/bill|tnb|meter|nem/i,'Billing / TNB']];
+function ocxTicket(r){
+  const t=s=>String(s??'').trim(),txt=t(r.title)+' '+t(r.detail),type=(OCXTY.find(([re])=>re.test(txt))||[0,'Other'])[1],st=t(r.status)||'unread';
+  return{hub:1,id:'st_'+r.id,no:'ST-'+r.id,source:'Support ticket',site:t(r.cust)||'(no customer)',addr:t(r.addr),kwp:r.kwp==null?null:+r.kwp,invk:r.inv_kw==null?null:+r.inv_kw,invm:t(r.inv_model),agent:t(r.agent),type,other:type=='Other'?t(r.title):'',desc:[t(r.title),t(r.detail)].filter(Boolean).join(' \u2013 '),
+    urgency:IT[type],status:'Open',sstat:(OCXS[st]||[st])[0],ts:Date.parse(r.reported)||0,pics:(Array.isArray(r.images)?r.images:[]).map(ocxUrl).filter(u=>/^https?:\/\//i.test(u)),log:[]}}
+// Site visits for support tickets live in the dashboard (prod_main has none): NUrul_DB 'stvisits', else browser storage.
+window.stv=window.stv||{};
+function itBusy(){const a=document.activeElement;return !!(a&&a.closest&&a.closest('#itbl'))}
+function bgRender(){if(itBusy())window.__ri=1;else try{renderIssues()}catch(e){}}
+setInterval(()=>{if(window.__ri&&!itBusy()){window.__ri=0;bgRender()}},1000);
+function vAll(){return[...(window.ocxT||[]),...(window.ocxDone||[])]}
+function stApply(){const m=window.stv||{};vAll().forEach(t=>{t.visit=m[t.id]&&m[t.id].d?m[t.id]:null})}
+function stvSub(){if(window.stvOn)return;window.stvOn=1;
+  if(db)db.collection('stvisits').onSnapshot(s=>{const m={};s.docs.forEach(d=>m[d.id]=d.data());window.stv=m;stApply();bgRender()},()=>{});
+  else{try{window.stv=JSON.parse(localStorage.getItem('sar_stv')||'{}')}catch(e){window.stv={}}stApply();try{renderIssues()}catch(e){}}}
+// ---- Photo pop-up for O&M Schedule tickets ----
+let galP=[],galI=0;
+function galOpen(id){const t=vAll().find(x=>x.id==id);if(!t||!t.pics.length)return;galP=t.pics;galI=0;$('galt').textContent=t.site;
+  $('galth').innerHTML=galP.length>1?galP.map((u,i)=>`<img src="${esc(u)}" alt="Photo ${i+1}" onclick="galShow(${i})">`).join(''):'';
+  galShow(0);$('galm').hidden=false;document.body.style.overflow='hidden'}
+function galShow(i){galI=(i+galP.length)%galP.length;const u=galP[galI];$('gali').src=u;$('gali').alt='Photo '+(galI+1);$('galo').href=u;
+  $('galn').textContent='Photo '+(galI+1)+' of '+galP.length;$('galp').hidden=$('galx').hidden=galP.length<2;
+  [...$('galth').children].forEach((im,k)=>im.classList.toggle('on',k==galI))}
+function galGo(d){galShow(galI+d)}
+function galClose(){$('galm').hidden=true;$('gali').removeAttribute('src');document.body.style.overflow=''}
+document.addEventListener('keydown',e=>{if($('galm').hidden)return;if(e.key=='Escape')galClose();else if(e.key=='ArrowLeft')galGo(-1);else if(e.key=='ArrowRight')galGo(1)});
+async function ocxPull(){
+  try{const r=await fetch('/api/om-schedule',{cache:'no-store'}),j=await r.json();if(!r.ok||j.error)throw new Error(j.error||'HTTP '+r.status);
+    const rows=j.rows||[],done=r=>r.status=='solved',pend=rows.filter(r=>!done(r));
+    window.ocxT=pend.map(ocxTicket);
+    // Solved support tickets count as Completed, rectified on their last-modified date (no separate solved date).
+    window.ocxDone=rows.filter(done).map(r=>Object.assign(ocxTicket(r),{status:'Completed',rdate:Date.parse(r.modified)||null}));
+    window.ocxErr='';stApply()}
+  catch(e){window.ocxErr=e.message||String(e)}
+  bgRender()}
+// ---- Sign in: contact number + WhatsApp OTP (server: /api/auth/*), then a 30-day session ----
+// Only numbers in Admin -> Users can sign in; Page Access decides which left-panel sections a user sees.
+const siNorm=v=>{let d=String(v||'').replace(/\D/g,'');if(d.startsWith('60'))d='0'+d.slice(2);return d};
+const siPost=async(u,b)=>{const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})});let j={};try{j=await r.json()}catch(e){}if(!r.ok||j.error)throw new Error(j.error||'HTTP '+r.status);return j};
+const AUG={Dashboard:'dashboard',Engineering:'drawing','O&M':'om',Admin:'admin'},AUH={dashboard:'dashboard',drawing:'engdashboard',om:'omdashboard',admin:'admin'};
+async function authInit(){
+  let j=null;try{const r=await fetch('/api/auth/me',{cache:'no-store'});j=await r.json()}catch(e){}
+  if(j&&j.required&&!j.open){const allow=j.user?(j.user.access||[]).map(a=>AUG[a]).filter(Boolean):[];
+    window.authState={block:!j.user||!allow.length,user:j.user,allow,home:AUH[allow[0]]||'signin'};
+    if(j.user&&!allow.length)setTimeout(()=>{$('simsg').textContent='Your account has no Page Access. Ask an admin to give you access in Admin \u2192 Users.'});
+    document.querySelectorAll('.side a[data-v]').forEach(a=>{if(AUH[a.dataset.v])a.style.display=allow.includes(a.dataset.v)?'':'none'});
+    $('sout').title=j.user?'Signed in as '+j.user.name:'';$('sout').style.display=j.user?'':'none'}
+  else{window.authState=null;$('sout').style.display='none'}   // sign-in not required here (not set up, desktop app, or no users yet)
+  document.documentElement.classList.remove('authwait');route()}
+async function siSend(again){const ph=$('siph').value.trim(),n=siNorm(ph),mg=$('simsg');mg.textContent='';
+  if(!/^01[0-9]{8,9}$/.test(n)){mg.textContent='Enter a Malaysian mobile number, e.g. 012-345 6789.';return}
+  mg.textContent='Sending the code by WhatsApp\u2026';
+  try{await siPost('/api/auth/send',{phone:n});
+    $('siphs').textContent=ph;$('sistep1').hidden=true;$('sistep2').hidden=false;$('siotp').value='';$('siotp').focus();
+    mg.textContent=(again?'A new code was sent':'Code sent')+' by WhatsApp. It changes every 30 seconds.'}
+  catch(e){mg.textContent=e.message||String(e)}}
+async function siVerify(){const c=$('siotp').value,mg=$('simsg');if(!/^\d{6}$/.test(c)){mg.textContent='Enter the 6-digit code.';return}
+  mg.textContent='Checking\u2026';
+  try{await siPost('/api/auth/verify',{phone:siNorm($('siph').value),code:c});mg.textContent='Signed in.';location.replace('#dashboard');location.reload()}
+  catch(e){mg.textContent=e.message||String(e)}}
+async function siSignOut(){try{await siPost('/api/auth/signout')}catch(e){}location.replace('#signin');location.reload()}
+function siBack(){$('sistep2').hidden=true;$('sistep1').hidden=false;$('simsg').textContent='';$('siph').focus()}
+// ---- Admin: users (NUrul_DB 'users', else browser storage 'sar_users'); Page Access decides what each user sees after signing in ----
+const AUP=['Dashboard','Engineering','O&M','Admin'];
+let aus=[],auid=null,aupm=null;
+// prod_main users (name, contact) for the Username search; read-only via /api/pm-users.
+window.pmu=window.pmu||[];
+async function pmLoad(){if(window.pmuAt&&Date.now()-window.pmuAt<300000)return;
+  try{const r=await fetch('/api/pm-users',{cache:'no-store'}),j=await r.json();if(!r.ok||j.error)throw new Error(j.error||'HTTP '+r.status);
+    window.pmu=j.rows||[];window.pmuAt=Date.now();window.pmuErr=''}catch(e){window.pmuErr=e.message||String(e)}
+  auRender();if(!$('auform').hidden)auPick()}
+const pmBy=id=>window.pmu.find(u=>u.id==id);
+// Inline completion: typing the start of a prod_main name fills in the rest (selected, so further typing replaces it).
+function auType(e){const el=e.target,t=el.value;
+  if(t.trim()&&!/^delete/.test(e.inputType||'')&&el.selectionStart==t.length){
+    const lt=t.toLowerCase(),m=window.pmu.filter(u=>u.name.toLowerCase().startsWith(lt)).sort((a,b)=>a.name.length-b.name.length||a.name.localeCompare(b.name))[0];
+    if(m&&m.name.length>t.length){el.value=m.name;el.setSelectionRange(t.length,el.value.length)}}
+  auPick()}
+function auPick(){const v=$('au_name').value.trim().toLowerCase(),m=v&&window.pmu.find(u=>u.name.toLowerCase()==v);
+  if(m){aupm=m.id;$('au_phone').value=window.auAuto=m.contact||'';$('aulink').textContent='Linked to prod_main user'+(m.dept?' \u00b7 '+m.dept:'')+'. Contact number comes from prod_main.'}
+  else{if(aupm&&window.auAuto&&$('au_phone').value===window.auAuto)$('au_phone').value='';aupm=null;window.auAuto='';const M=auFind(v);
+    $('aulink').textContent=window.pmuErr?'Could not load prod_main users: '+window.pmuErr:!v?'':M.length==1?'Press Enter to use: '+M[0].name:M.length?M.length+' names match \u2013 type more, or press Enter to see them.':'Not a prod_main user \u2013 the name will be saved as typed.'}}
+// Names containing what was typed: whole words that start with it first, then anywhere in the name.
+function auFind(v){v=String(v||'').trim().toLowerCase();if(!v)return[];
+  const w=window.pmu.filter(u=>u.name.toLowerCase().split(/[\s@/().,-]+/).some(x=>x.startsWith(v)));
+  return w.length?w:window.pmu.filter(u=>u.name.toLowerCase().includes(v))}
+// Enter: one match fills the full name (and links); several are listed.
+function auEnter(){const el=$('au_name'),v=el.value.trim();if(!v||aupm){el.blur();return}
+  const M=auFind(v);
+  if(M.length==1){el.value=M[0].name;auPick();el.setSelectionRange(el.value.length,el.value.length)}
+  else if(M.length)$('aulink').textContent=M.length+' names match: '+M.slice(0,5).map(u=>u.name).join(' \u00b7 ')+(M.length>5?' \u2026':'')+' \u2013 type more of the name.'}
+function auSub(){if(window.auOn)return;window.auOn=1;
+  if(db)db.collection('users').onSnapshot(s=>{aus=s.docs.map(d=>Object.assign({id:d.id},d.data()));auRender()},()=>{});
+  else{try{aus=JSON.parse(localStorage.getItem('sar_users')||'[]')}catch(e){aus=[]}auRender()}}
+function auLocal(){try{localStorage.setItem('sar_users',JSON.stringify(aus))}catch(e){}}
+function auRender(){
+  $('austore').textContent=db?'':'Saved on this device only';
+  const L=[...aus].sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+  window.aupg=Math.min(window.aupg||0,Math.max(0,Math.ceil(L.length/PG)-1));
+  $('aucount').textContent=L.length?L.length+' user(s)':'';$('aupg').innerHTML=pager(L.length,window.aupg,'aupgGo');
+  $('autbl').innerHTML=L.length?'<table><tr><th style="text-align:left">Username</th><th>Contact Number</th><th>Page Access</th><th>Edit or Remove</th></tr>'+L.slice(window.aupg*PG,window.aupg*PG+PG).map(u=>`<tr><td style="text-align:left;text-transform:uppercase">${esc(u.name)}</td><td>${esc((u.pm&&pmBy(u.pm)&&pmBy(u.pm).contact)||u.phone)||'\u2013'}</td><td>${(u.access||[]).length?(u.access||[]).map(a=>`<span class="stt">${esc(a)}</span>`).join(' '):'<span class="note">None</span>'}</td><td><button class="g" onclick="auEdit('${esc(u.id)}')">Edit</button> <button class="g" onclick="auDel('${esc(u.id)}')">Remove</button></td></tr>`).join('')+'</table>':'<p class="note">No users yet. Click + Add user.</p>'}
+function aupgGo(d){window.aupg=(window.aupg||0)+d;auRender()}
+function auFill(u){$('au_name').value=u.name||'';$('au_phone').value=u.phone||'';
+  $('au_access').innerHTML=AUP.map(a=>`<label style="display:inline-flex;flex-direction:row;align-items:center;gap:6px"><input type="checkbox" value="${esc(a)}" style="width:auto"${(u.access||[]).includes(a)?' checked':''}> ${esc(a)}</label>`).join('');$('aumsg').textContent=''}
+function auNew(){auid=null;aupm=null;pmLoad();auFill({});$('aulink').textContent='';$('auft').textContent='New user';$('auform').hidden=false;$('au_name').focus()}
+function auEdit(id){const u=aus.find(x=>x.id==id);if(!u)return;auid=id;aupm=u.pm||null;pmLoad();auFill(u);if(aupm&&pmBy(aupm))$('au_phone').value=pmBy(aupm).contact||u.phone||'';$('aulink').textContent=aupm?'Linked to prod_main user.':'';$('auft').textContent='Edit user';$('auform').hidden=false;$('auform').scrollIntoView({block:'nearest'});$('au_name').focus()}
+function auClose(){$('auform').hidden=true;auid=null}
+async function auSave(){
+  const name=$('au_name').value.trim(),phone=$('au_phone').value.trim(),access=[...$('au_access').querySelectorAll('input:checked')].map(i=>i.value),mg=$('aumsg');
+  if(!name){mg.textContent='Enter the username.';return}
+  if(phone&&!/^\+?[0-9][0-9\s-]{6,16}$/.test(phone)){mg.textContent='Contact number should be digits, e.g. 012-345 6789.';return}
+  if(aus.some(u=>u.id!=auid&&(u.name||'').trim().toLowerCase()==name.toLowerCase())){mg.textContent='A user with this name already exists.';return}
+  const rec={name:aupm&&pmBy(aupm)?pmBy(aupm).name:name,phone,access,pm:aupm||null};
+  try{
+    if(db){if(auid)await db.doc('users/'+auid).update(rec);else await db.collection('users').add(Object.assign({by:me||'',ts:Date.now()},rec))}
+    else{if(auid)Object.assign(aus.find(u=>u.id==auid),rec);else aus.push(Object.assign({id:'l'+Date.now(),by:me||'',ts:Date.now()},rec));auLocal();auRender()}
+    auClose()}
+  catch(e){mg.textContent='Could not save: '+(e.message||e.code||'error')}}
+async function auDel(id){const u=aus.find(x=>x.id==id);if(!u||!confirm('Remove user '+(u.name||'')+'? This cannot be undone.'))return;
+  try{if(db)await db.doc('users/'+id).delete();else{aus=aus.filter(x=>x.id!=id);auLocal();auRender()}if(auid==id)auClose()}
+  catch(e){alert('Could not remove: '+(e.message||e.code||'error'))}}
+$('aucard').addEventListener('input',e=>e.stopPropagation());$('aucard').addEventListener('change',e=>e.stopPropagation());
+try{auRender()}catch(e){}
+addEventListener('hashchange',()=>{if(location.hash=='#admin')pmLoad()});if(location.hash=='#admin')setTimeout(pmLoad,0);
+ocxPull();setInterval(ocxPull,5*60000);
+</script>
+<div id="galm" class="galm" hidden onclick="if(event.target===this)galClose()" role="dialog" aria-modal="true" aria-labelledby="galt">
+<div class="galbox"><div class="galhd"><div><b id="galt"></b> <span class="note" id="galn"></span></div><button class="g" onclick="galClose()" aria-label="Close">✕</button></div>
+<div class="galimg"><button class="g galnav" id="galp" onclick="galGo(-1)" aria-label="Previous photo">‹</button><img id="gali" alt=""><button class="g galnav" id="galx" onclick="galGo(1)" aria-label="Next photo">›</button></div>
+<div class="galth" id="galth"></div><a id="galo" class="note" target="_blank" rel="noopener">Open original</a></div></div>
+</body></html>
