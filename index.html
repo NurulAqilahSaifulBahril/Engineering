@@ -70,7 +70,13 @@ tr.sub td{font-weight:600;background:#fafbfc}tr.tot td{font-weight:700;backgroun
 .cb i{display:block;width:100%;background:var(--acc);border-radius:4px 4px 0 0;min-height:2px}
 .th{display:flex;justify-content:space-between;align-items:center;gap:10px}.th input{max-width:240px}
 .tw{overflow-x:auto}.tw table{min-width:720px}.tw th{background:transparent;color:var(--mut)}.tw td,.tw th{border-color:var(--line)}
-#itbl th{border-bottom:2px solid var(--mut);white-space:nowrap;text-align:center!important}
+#itbl th{border-bottom:2px solid var(--mut);white-space:normal;line-height:1.2;font-size:11px;text-align:center!important}
+#v-issues .dp{max-width:none;padding:12px 14px}
+#v-issues .card{padding:12px}
+#itbl{overflow-x:visible}
+#itbl table{min-width:0;width:100%;font-size:11.5px;table-layout:auto}
+#itbl th,#itbl td{padding:5px 4px;vertical-align:top;overflow-wrap:anywhere}
+@media(max-width:1150px){#itbl{overflow-x:auto}}
 .dp>.tabs{padding:0;margin:-4px 0 16px}
 html.authwait .app{visibility:hidden}body.signin .side{display:none}body.signin .app{grid-template-columns:minmax(0,1fr)}
 .sib{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;box-sizing:border-box}
@@ -83,15 +89,28 @@ html.authwait .app{visibility:hidden}body.signin .side{display:none}body.signin 
 .dh .note:empty::before{content:'\00a0'}
 #ityp{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pgrow{display:flex;justify-content:flex-end}
 .svc input[type=date]:invalid:not(:focus),.svc input::placeholder{color:var(--mut);opacity:1}
-.svc input{display:block;width:118px;padding:3px 5px;font-size:12px;margin:0 auto 3px}
-#itbl :is(th,td):nth-child(n+3):nth-child(-n+10){text-align:center}
-#itbl td:nth-child(11){white-space:nowrap}
-#itbl td:nth-child(1),#itbl td:nth-child(11){text-transform:uppercase}
+.svc input{display:block;width:104px;padding:2px 4px;font-size:11px;margin:0 auto 3px}
+.svf{display:block;width:100%;min-width:105px;min-height:42px;padding:3px 5px;font-size:11px;font-family:inherit;line-height:1.3;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);resize:vertical;box-sizing:border-box}
+.svs{width:118px;padding:3px 4px;font-size:11px;font-weight:600;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.svs[data-st="Under Monitoring"]{border-color:#d97706;background:rgba(217,119,6,.12)}
+.svs[data-st="Arrange"]{border-color:#2563eb;background:rgba(37,99,235,.12)}
+.svs[data-st="Closed"]{border-color:#16a34a;background:rgba(22,163,74,.12)}
+#itbl :is(th,td):nth-child(n+3):nth-child(-n+11){text-align:center}
+#itbl td:nth-child(1){min-width:90px}
+#itbl td:nth-child(2){min-width:105px}
+#itbl td:nth-child(8){text-align:left;min-width:130px;max-width:220px;white-space:pre-wrap}
+#itbl td:nth-child(12),#itbl td:nth-child(13){min-width:110px}
+#itbl td:nth-child(14){white-space:normal}
+#itbl td:nth-child(1),#itbl td:nth-child(14){text-transform:uppercase}
 .galm{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px}.galm[hidden]{display:none}
 .galbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:min(960px,100%);max-height:100%;display:flex;flex-direction:column;gap:10px}
 .galhd{display:flex;justify-content:space-between;align-items:center;gap:10px}.galimg{display:flex;align-items:center;gap:8px;min-height:0}
 .galimg img{flex:1;min-width:0;max-height:70vh;object-fit:contain;border-radius:8px;background:#000}.galnav{font-size:22px;padding:6px 12px}
 .galth{display:flex;gap:6px;overflow-x:auto}.galth img{height:56px;width:76px;object-fit:cover;border-radius:6px;cursor:pointer;opacity:.55;border:2px solid transparent}.galth img.on{opacity:1;border-color:var(--acc)}
+#vform .vfgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;align-items:start;margin-bottom:8px}
+#vform .vfgrid label{margin:0;align-content:start}
+#vform textarea,#iform textarea{width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px;line-height:1.4;resize:vertical}
+#vform .vfgrid input,#vform .vfgrid textarea{height:38px;min-height:38px;padding:7px 8px;line-height:22px}
 #galo{align-self:flex-end}
 .pgr{margin-left:auto;display:inline-flex;align-items:center;gap:6px}.pgr button{padding:5px 10px;font-size:12px}.pgr button:disabled{opacity:.4;cursor:default}
 .pgh{padding-bottom:0}.pgh .tabs{margin-bottom:0}.hasph>.dp:not(.pgh)>h1{display:none}
@@ -162,11 +181,11 @@ textarea{width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;b
 <label>Or upload file(s)<input type="file" id="ifile" multiple accept=".csv,.txt,.xlsx,.xls,.pdf,image/*"></label>
 <button onclick="iRead()">Read with Claude</button> <button class="g" onclick="$('iimp').hidden=true">Close</button> <span class="note" id="iimsg"></span>
 <div class="tw" id="iprev" style="margin-top:10px"></div></div>
-<div class="card"><h3 style="font-size:20px">O&M Schedule</h3><div class="th"><div id="ichips"></div><input id="iq" placeholder="Search client, ticket or type"></div><div id="ityp" style="margin:10px 0"></div><div class="tw" id="itbl"></div></div></div></section>
+<div class="card"><h3 style="font-size:20px">O&M Schedule</h3><div class="th"><div id="ichips"></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button type="button" onclick="iNew();$('iform').scrollIntoView({behavior:'smooth',block:'start'})" style="margin:0;white-space:nowrap">+ Issue</button><input id="iq" placeholder="Search client, ticket or type"></div></div><div id="ityp" style="margin:10px 0"></div><div class="tw" id="itbl"></div></div></div></section>
 <section id="v-analysis" hidden><div class="dp"><h1>Analysis Report</h1><div class="card">Coming soon – system performance and analysis reports will be added here.</div></div></section>
 <section id="v-rectify" hidden><div class="wrap"><aside class="panel" id="rpanel"></aside><main><div class="bar" style="margin-bottom:8px"><button onclick="rSave('submit')">Submit report</button><button class="g" onclick="rSave('draft')">Save draft</button><button class="g" onclick="window.print()">Print / Save as PDF</button> <span id="rst" class="note"></span></div><article class="paper" id="rpaper"></article></main></div></section>
 <section id="v-calendar" hidden><div class="dp"><div class="dh"><div><h1>Calendar</h1><span class="note">Technician site visits for issue rectification</span></div></div>
-<div class="card" id="vform" hidden><h3>Arrange site visit – <span id="vtk"></span></h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px"><label>Visit date<input type="date" id="vd"></label><label>Time (optional)<input type="time" id="vt"></label><label>Technician<input id="vtech" list="techlist" placeholder="Name"></label><datalist id="techlist"></datalist><label>Proposed action<textarea id="vact" rows="3"></textarea></label><label>Spare part<textarea id="vpart" rows="3"></textarea></label></div><label>Remark / note (optional)<textarea id="vnote" rows="3"></textarea></label><button onclick="vSave()">Save visit</button> <button class="g" onclick="vRemove()">Remove visit</button> <button class="g" onclick="$('vform').hidden=true">Cancel</button> <span class="note" id="vmsg"></span></div>
+<div class="card" id="vform" hidden><h3>Arrange site visit – <span id="vtk"></span></h3><div class="vfgrid"><label>Visit date<input type="date" id="vd"></label><label>Time (optional)<input type="time" id="vt"></label><label>Technician<input id="vtech" list="techlist" placeholder="Name"></label><label>Proposed action<textarea id="vact" rows="1"></textarea></label><label>Spare part<textarea id="vpart" rows="1"></textarea></label></div><datalist id="techlist"></datalist><label>Remark / note (optional)<textarea id="vnote" rows="3"></textarea></label><button onclick="vSave()">Save visit</button> <button class="g" onclick="vRemove()">Remove visit</button> <button class="g" onclick="$('vform').hidden=true">Cancel</button> <span class="note" id="vmsg"></span></div>
 <div class="card"><div class="th" style="flex-wrap:wrap"><div><button class="g" onclick="cNav(-1)">‹</button> <b id="ctitle" style="margin:0 8px"></b> <button class="g" onclick="cNav(1)">›</button> <button class="g" onclick="cToday()">Today</button> <a class="btn" href="#dayreport" onclick="drGo()" style="margin-left:6px;padding:6px 12px">Daily report</a></div><label style="flex-direction:row;align-items:center;gap:6px">Technician <select id="ctech" style="width:auto" onchange="ctech=this.value;renderCal()"></select></label></div><div class="tw" id="cgrid" style="margin-top:10px"></div></div>
 <div class="card"><h3>Not yet scheduled</h3><div class="tw" id="cuns"></div></div></div></section>
 <section id="v-engdash" hidden><div class="dp"><div class="dh"><div><h1>Engineering Dashboard</h1><span class="note" id="estore"></span></div></div>
@@ -587,17 +606,18 @@ function iRd(t){return t.status!='Completed'?null:(t.rdate||([...(t.log||[])].re
 function iAge(t){const e=t.status=='Completed'&&iRd(t)?iRd(t):Date.now();return Math.max(0,Math.floor((e-t.ts)/864e5))}
 async function renderIssues(){
   renderMain();try{isRender()}catch(e){}try{renderCal()}catch(e){}try{if(!$('v-dayrep').hidden)drRender()}catch(e){}
-  const L=[...(window.ocxT||[])].sort((a,b)=>b.ts-a.ts),q=($('iq').value||'').toLowerCase(),cnt=s=>L.filter(x=>x.status==s).length,ur=L.filter(x=>x.status!='Completed'&&x.urgency=='Urgent').length,op=L.filter(x=>x.status!='Completed'),avg=op.length?Math.round(op.reduce((a,x)=>a+iAge(x),0)/op.length):0;
-  const kp=[['Open',cnt('Open')],['On monitoring',cnt('On monitoring')],['Completed',cnt('Completed')],['Urgent (not completed)',ur]].map(([k,x])=>`<div class="kpi"><span>${k}</span><b>${x}</b></div>`).join('');
+  const L=[...tix,...(window.ocxT||[])].sort((a,b)=>b.ts-a.ts),q=($('iq').value||'').toLowerCase(),omSt=x=>(x.visit&&x.visit.omStatus)||'',omCnt=s=>L.filter(x=>omSt(x)==s).length;
+  const kp=[['Under Monitoring',omCnt('Under Monitoring')],['Arrange',omCnt('Arrange')],['Closed',omCnt('Closed')]].map(([k,x])=>`<div class="kpi"><span>${k}</span><b>${x}</b></div>`).join('');
   $('iagl').innerHTML=[...new Set(tix.map(x=>x.agent).filter(Boolean))].sort().map(a=>`<option value="${esc(a)}">`).join('');
   $('ik').innerHTML=kp;$('iok').innerHTML=kp;$('istore').textContent=db?'':'Saved on this device only';
-  $('ichips').innerHTML=['All','Open','On monitoring','Completed','Urgent'].map(f=>`<button class="${f==ifil?'':'g'}" onclick="ifil='${f}';renderIssues()">${f}</button>`).join('');
-  const base=L.filter(x=>(ifil=='All'||(ifil=='Urgent'?x.urgency=='Urgent'&&x.status!='Completed':x.status==ifil))&&(!q||(x.site+' '+x.no+' '+x.type+' '+(x.other||'')+' '+(x.desc||'')).toLowerCase().includes(q))),R=base.filter(x=>ifty=='All'||x.type==ifty);
+  if(!['All','Under Monitoring','Arrange','Closed'].includes(ifil))ifil='All';
+  $('ichips').innerHTML=['All','Under Monitoring','Arrange','Closed'].map(f=>`<button class="${f==ifil?'':'g'}" onclick="ifil='${f}';renderIssues()">${f}</button>`).join('');
+  const base=L.filter(x=>(ifil=='All'||omSt(x)==ifil)&&(!q||(x.site+' '+x.no+' '+x.type+' '+(x.other||'')+' '+(x.desc||'')).toLowerCase().includes(q))),R=base.filter(x=>ifty=='All'||x.type==ifty);
   const ipk=ifil+'|'+ifty+'|'+q;if(ipk!=window.ipgKey){window.ipg=0;window.ipgKey=ipk}window.ipg=Math.min(window.ipg||0,Math.max(0,Math.ceil(R.length/PG)-1));
   $('ityp').innerHTML=`<label style="display:inline-flex;flex-direction:row;align-items:center;gap:8px">Issue type <select style="width:auto;min-width:220px" onchange="ifty=this.value;renderIssues()">${['All',...Object.keys(IT)].map(t=>`<option value="${t}"${t==ifty?' selected':''}>${t=='All'?'All types':t} (${t=='All'?base.length:base.filter(x=>x.type==t).length})</option>`).join('')}</select></label> <span class="note">Showing ${R.length} ticket(s)${window.ocxErr?' \u00b7 Could not load support tickets: '+esc(window.ocxErr):''}</span>${pager(R.length,window.ipg,'ipgGo')}`;
   let ps={};try{const ids=[...new Set(R.map(x=>x.by).filter(Boolean))];if(user&&ids.length)ps=await user.profiles(ids)}catch(e){}
   const dt=ts=>ts?new Date(ts).toLocaleDateString('en-MY'):'\u2013';
-  $('itbl').innerHTML=R.length?'<table><tr><th>Client / Site</th><th>Address</th><th>System Size (kWp)</th><th>Inverter Size (kW)</th><th>Inverter Model</th><th>Issue Type</th><th>Issue Date</th><th>Rectification Date</th><th>Aging (days)</th><th>Site Visit</th><th>Agent</th><th>Picture</th></tr>'+R.slice(window.ipg*PG,window.ipg*PG+PG).map(x=>{const ag=iAge(x),late=x.status!='Completed'&&ag>7;return `<tr><td style="text-align:left">${esc(x.site)}</td><td style="text-align:left">${esc(x.addr)||'\u2013'}</td><td>${x.kwp?x.kwp:'\u2013'}</td><td>${x.invk?x.invk:'\u2013'}</td><td>${esc(x.invm)||'\u2013'}</td><td>${esc(tyl(x))}</td><td>${dt(x.ts)}</td><td>${dt(iRd(x))}</td><td${late?' style="color:#b42318;font-weight:600"':''}>${ag}</td><td class="svc">${x.hub?`<input type="date" required aria-label="Visit date" value="${esc(x.visit&&x.visit.d||'')}" onchange="svDate(this,'${esc(x.id)}')" onblur="if(!this.value)svEdit('${esc(x.id)}','',null)"><input class="svt" aria-label="Visit time" placeholder="Time e.g. 10:30" autocomplete="off" value="${esc(x.visit&&x.visit.tm||'')}"${x.visit&&x.visit.d?'':' disabled title="Pick a date first"'} onkeydown="if(event.key=='Enter')this.blur()" onchange="svTime(this,'${esc(x.id)}')">${x.visit&&x.visit.d?`<a href="javascript:void 0" class="note" style="display:block" onclick="vOpen('${esc(x.id)}')">${esc(x.visit.tech||'unassigned')}</a>`:''}`:x.visit&&x.visit.d?x.visit.d.split('-').reverse().join('/')+'<br><span class="note">'+esc(x.visit.tech||'unassigned')+'</span>':'\u2013'}</td><td>${esc(x.hub?x.agent||'\u2013':(ps[x.by]&&ps[x.by].name)||'\u2013')}</td><td>${x.hub?(x.pics.length?`<a class="gal" href="${esc(x.pics[0])}" target="_blank" rel="noopener" onclick="if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&event.button==0){event.preventDefault();galOpen('${esc(x.id)}')}" title="${x.pics.length} photo(s)" aria-label="${x.pics.length} photo(s)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg><b>${x.pics.length}</b></a>`:'<span class="note">read-only</span>'):`<button class="g" onclick="iOpen('${esc(x.id)}')">Open</button>`}</td></tr>`}).join('')+'</table>':'<p class="note">No tickets found.</p>';
+  $('itbl').innerHTML=R.length?'<table><tr><th>Client / Site</th><th>Address</th><th>System Size (kWp)</th><th>Inverter Size (kW)</th><th>Inverter Model</th><th>Issue Type</th><th>Issue Date</th><th>Description Issue</th><th>Rectification Date</th><th>Aging (days)</th><th>Site Visit</th><th>Propose Action</th><th>Spare Part</th><th>Agent</th><th>Status</th><th>Picture</th></tr>'+R.slice(window.ipg*PG,window.ipg*PG+PG).map(x=>{const ag=iAge(x),late=x.status!='Completed'&&ag>7,oms=x.visit&&x.visit.omStatus||'';return `<tr><td style="text-align:left">${esc(x.site)}</td><td style="text-align:left">${esc(x.addr)||'\u2013'}</td><td>${x.kwp?x.kwp:'\u2013'}</td><td>${x.invk?x.invk:'\u2013'}</td><td>${esc(x.invm)||'\u2013'}</td><td>${esc(tyl(x))}</td><td>${dt(x.ts)}</td><td style="text-align:left">${esc(x.desc)||'\u2013'}</td><td>${dt(iRd(x))}</td><td${late?' style="color:#b42318;font-weight:600"':''}>${ag}</td><td class="svc"><input type="date" required aria-label="Visit date" value="${esc(x.visit&&x.visit.d||'')}" onchange="svDate(this,'${esc(x.id)}')" onblur="if(!this.value)svEdit('${esc(x.id)}','',null)"><input class="svt" aria-label="Visit time" placeholder="Time e.g. 10:30" autocomplete="off" value="${esc(x.visit&&x.visit.tm||'')}"${x.visit&&x.visit.d?'':' disabled title="Pick a date first"'} onkeydown="if(event.key=='Enter')this.blur()" onchange="svTime(this,'${esc(x.id)}')">${x.visit&&x.visit.d?`<a href="javascript:void 0" class="note" style="display:block" onclick="vOpen('${esc(x.id)}')">${esc(x.visit.tech||'unassigned')}</a>`:''}</td><td><textarea class="svf" rows="2" aria-label="Propose action" placeholder="Propose action" onchange="svField(this,'${esc(x.id)}','act')">${esc(x.visit&&x.visit.act||'')}</textarea></td><td><textarea class="svf" rows="2" aria-label="Spare part" placeholder="Spare part" onchange="svField(this,'${esc(x.id)}','parts')">${esc(x.visit&&x.visit.parts||'')}</textarea></td><td>${esc(x.agent||(!x.hub&&ps[x.by]&&ps[x.by].name)||'\u2013')}</td><td style="text-align:center"><select class="svs" aria-label="Status" data-st="${esc(oms)}" onchange="this.dataset.st=this.value;svField(this,'${esc(x.id)}','omStatus')"><option value="">—</option>${['Under Monitoring','Arrange','Closed'].map(s=>`<option value="${s}"${oms===s?' selected':''}>${s}</option>`).join('')}</select></td><td>${x.hub?(x.pics.length?`<a class="gal" href="${esc(x.pics[0])}" target="_blank" rel="noopener" onclick="if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&event.button==0){event.preventDefault();galOpen('${esc(x.id)}')}" title="${x.pics.length} photo(s)" aria-label="${x.pics.length} photo(s)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg><b>${x.pics.length}</b></a>`:'<span class="note">read-only</span>'):`<button class="g" onclick="iOpen('${esc(x.id)}')">Open</button>`}</td></tr>`}).join('')+'</table>':'<p class="note">No tickets found.</p>';
   if(isel&&!$('idetail').hidden&&!document.activeElement.closest('#idetail'))renderDetail()}
 $('iq').oninput=renderIssues;
 if(!db&&!tix.length)tix=iload();
@@ -619,7 +639,7 @@ function rngOf(per,ds){
   else{a=new Date(d.getFullYear(),0,1);b=new Date(d.getFullYear()+1,0,1);l=String(d.getFullYear())}
   return{a:a.getTime(),b:b.getTime(),l}}
 function isData(){
-  const r=rngOf(isPer(),$('isdate').value),inR=ts=>ts&&ts>=r.a&&ts<r.b,A=[...(window.ocxT||[]),...(window.ocxDone||[])],rp=A.filter(t=>inR(t.ts)),fx=A.filter(t=>inR(iRd(t))),c=(a,s)=>a.filter(t=>t.status==s).length;
+  const r=rngOf(isPer(),$('isdate').value),inR=ts=>ts&&ts>=r.a&&ts<r.b,A=[...iAll(),...(window.ocxT||[]),...(window.ocxDone||[])],rp=A.filter(t=>inR(t.ts)),fx=A.filter(t=>inR(iRd(t))),c=(a,s)=>a.filter(t=>t.status==s).length;
   const avg=fx.length?Math.round(fx.reduce((a,t)=>a+iAge(t),0)/fx.length*10)/10:0;
   const rows=Object.keys(IT).map(ty=>{const a=rp.filter(t=>t.type==ty);return{ty,rep:a.length,o:c(a,'Open'),mo:c(a,'On monitoring'),c:c(a,'Completed'),fix:fx.filter(t=>t.type==ty).length}});
   return{r,rp,fx,avg,rows,urg:rp.filter(t=>t.urgency=='Urgent').length}}
@@ -708,7 +728,7 @@ function renderCal(){
       return `<div onclick="${t.hub?'vOpen':'iGo'}('${esc(t.id)}')" title="${esc(t.no+' \u2013 '+t.site+' \u2013 '+t.type)}" style="cursor:pointer;margin-top:3px;padding:2px 6px;border-radius:6px;font-size:11px;background:${bg};color:${fg};overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${t.visit.tm?esc(t.visit.tm)+' ':''}${t.visit.tech?esc(t.visit.tech)+' \u2013 ':''}${esc(t.site)}</div>`}).join('');
     g+=`<div style="background:var(--card);min-height:92px;padding:4px 6px;${ds==today?'outline:2px solid var(--acc);outline-offset:-2px':''}"><div style="font-size:12px;color:var(--mut);display:flex;justify-content:space-between">${d}${ch?`<a href="#dayreport" onclick="drGo('${ds}')" style="font-size:11px">Report</a>`:''}</div>${ch}</div>`}
   $('cgrid').innerHTML=g+'</div><p class="note">Amber = scheduled, red = overdue, green = completed. Click a visit to change it.</p>';
-  const U=(window.ocxT||[]).filter(t=>!(t.visit&&t.visit.d)).sort((a,b)=>(a.urgency=='Urgent'?0:1)-(b.urgency=='Urgent'?0:1)||a.ts-b.ts);
+  const U=[...tix.filter(t=>t.status!='Completed'),...(window.ocxT||[])].filter(t=>!(t.visit&&t.visit.d)).sort((a,b)=>(a.urgency=='Urgent'?0:1)-(b.urgency=='Urgent'?0:1)||a.ts-b.ts);
   window.cpg=Math.min(window.cpg||0,Math.max(0,Math.ceil(U.length/PG)-1));
   $('cuns').innerHTML=U.length?`<div class="pgrow">${pager(U.length,window.cpg,'cpgGo')}</div><table><tr><th>Client / Site</th><th>Address</th><th>Issue Type</th><th>Urgency</th><th>Aging (days)</th><th></th></tr>`+U.slice(window.cpg*PG,window.cpg*PG+PG).map(t=>`<tr><td style="text-align:left">${esc(t.site)}</td><td style="text-align:left">${esc(t.addr)||'\u2013'}</td><td>${esc(tyl(t))}</td><td>${badge(t.urgency,IU[t.urgency])}</td><td>${iAge(t)}</td><td><button onclick="vOpen('${esc(t.id)}')">Arrange visit</button></td></tr>`).join('')+'</table>':'<p class="note">All pending support tickets have a site visit arranged.</p>'}
 function cpgGo(d){window.cpg=(window.cpg||0)+d;renderCal()}
@@ -718,8 +738,8 @@ function vOpen(id){const t=tix.find(x=>x.id==id)||vAll().find(x=>x.id==id);if(!t
 async function vSave(){
   const t=tix.find(x=>x.id==vid)||vAll().find(x=>x.id==vid);if(!t)return;const d=$('vd').value,tm=$('vt').value,tech=$('vtech').value.trim(),note=$('vnote').value.trim(),act=$('vact').value.trim(),parts=$('vpart').value.trim();
   if(!d){$('vmsg').textContent='Choose the visit date.';return}
-  if(t.hub)return stvSave(vid,{d,tm,tech,note,act,parts});
-  try{await iPatch(vid,{visit:{d,tm,tech,note,act,parts},log:[...(t.log||[]),{t:Date.now(),by:me||'',s:t.status,n:'Site visit arranged: '+d.split('-').reverse().join('/')+(tm?' '+tm:'')+' \u2013 '+(tech||'technician not assigned')+(act?' \u2013 action: '+act:'')+(parts?' \u2013 spare part: '+parts:'')+(note?' \u2013 '+note:'')}]});$('vform').hidden=true}
+  if(t.hub)return stvSave(vid,{d,tm,tech,note,act,parts,omStatus:(window.stv[vid]||{}).omStatus||''});
+  try{await iPatch(vid,{visit:{d,tm,tech,note,act,parts,omStatus:(t.visit&&t.visit.omStatus)||''},log:[...(t.log||[]),{t:Date.now(),by:me||'',s:t.status,n:'Site visit arranged: '+d.split('-').reverse().join('/')+(tm?' '+tm:'')+' \u2013 '+(tech||'technician not assigned')+(act?' \u2013 action: '+act:'')+(parts?' \u2013 spare part: '+parts:'')+(note?' \u2013 '+note:'')}]});$('vform').hidden=true}
   catch(e){$('vmsg').textContent='Could not save: '+(e.message||e.code||'error')}}
 // Read a typed time: 10:30, 10.30, 1030, 9, 2pm, 2:30 pm -> "HH:MM" (24-hour); '' clears; null if unreadable.
 function svParse(t){t=String(t||'').trim().toLowerCase().replace(/\s+/g,'');if(!t)return'';
@@ -729,10 +749,33 @@ function svParse(t){t=String(t||'').trim().toLowerCase().replace(/\s+/g,'');if(!
 function svTime(el,id){const v=svParse(el.value);if(v===null){alert('Type the time like 10:30, 1030 or 2pm.');el.value=(window.stv[id]||{}).tm||'';return}el.value=v;svEdit(id,null,v)}
 function svDate(el,id){const v=el.value;if(v&&+v.slice(0,4)>=2000){const tm=el.parentElement.querySelector('.svt');if(tm){tm.disabled=false;tm.removeAttribute('title')}svEdit(id,v,null)}}
 async function svEdit(id,d,tm){
+  const t=vAll().find(x=>x.id==id)||tix.find(x=>x.id==id);
+  if(t&&!t.hub){
+    const cur=Object.assign({d:'',tm:'',tech:'',note:'',act:'',parts:'',omStatus:''},t.visit||{});
+    if(d!==null){if(!d){if(!cur.d)return;cur.d='';cur.tm=''}else cur.d=d}
+    if(tm!==null)cur.tm=tm;
+    try{await iPatch(id,{visit:cur})}catch(e){alert('Could not save the site visit: '+(e.message||e.code||'error'))}
+    return;
+  }
   const cur=Object.assign({},window.stv[id]||{});delete cur.by;delete cur.ts;
-  if(d!==null){if(!d){if(!cur.d)return;return stvSave(id,null,1)}cur.d=d}
+  if(d!==null){if(!d){if(!cur.d)return;cur.d='';cur.tm='';if(!cur.act&&!cur.parts&&!cur.omStatus)return stvSave(id,null,1);return stvSave(id,cur,1)}cur.d=d}
   if(tm!==null)cur.tm=tm;if(!cur.d)return;
   if(!await stvSave(id,cur,1))alert('Could not save the site visit: '+$('vmsg').textContent)}
+async function svField(el,id,key){
+  const val=el.value.trim(),t=vAll().find(x=>x.id==id)||tix.find(x=>x.id==id);if(!t)return;
+  if(t.hub){
+    const cur=Object.assign({},window.stv[id]||{});delete cur.by;delete cur.ts;
+    if((cur[key]||'')===val)return;
+    cur[key]=val;
+    const keep=cur.d||cur.act||cur.parts||cur.omStatus;
+    if(!await stvSave(id,keep?cur:null,key!=='omStatus'))alert('Could not save: '+$('vmsg').textContent);
+  }else{
+    const cur=Object.assign({d:'',tm:'',tech:'',note:'',act:'',parts:'',omStatus:''},t.visit||{});
+    if((cur[key]||'')===val)return;
+    cur[key]=val;
+    try{await iPatch(id,{visit:cur})}catch(e){alert('Could not save: '+(e.message||e.code||'error'))}
+  }
+}
 async function stvSave(id,v,quiet){
   try{if(db){if(v)await db.doc('stvisits/'+id).set(Object.assign({by:me||'',ts:Date.now()},v));else await db.doc('stvisits/'+id).delete()}
     else{if(v)window.stv[id]=v;else delete window.stv[id];try{localStorage.setItem('sar_stv',JSON.stringify(window.stv))}catch(e){}}
@@ -1339,8 +1382,8 @@ window.stv=window.stv||{};
 function itBusy(){const a=document.activeElement;return !!(a&&a.closest&&a.closest('#itbl'))}
 function bgRender(){if(itBusy())window.__ri=1;else try{renderIssues()}catch(e){}}
 setInterval(()=>{if(window.__ri&&!itBusy()){window.__ri=0;bgRender()}},1000);
-function vAll(){return[...(window.ocxT||[]),...(window.ocxDone||[])]}
-function stApply(){const m=window.stv||{};vAll().forEach(t=>{t.visit=m[t.id]&&m[t.id].d?m[t.id]:null})}
+function vAll(){return[...tix,...(window.ocxT||[]),...(window.ocxDone||[])]}
+function stApply(){const m=window.stv||{};vAll().forEach(t=>{if(!t.hub)return;const v=m[t.id];t.visit=v&&(v.d||v.act||v.parts||v.omStatus)?v:null})}
 function stvSub(){if(window.stvOn)return;window.stvOn=1;
   if(db)db.collection('stvisits').onSnapshot(s=>{const m={};s.docs.forEach(d=>m[d.id]=d.data());window.stv=m;stApply();bgRender()},()=>{});
   else{try{window.stv=JSON.parse(localStorage.getItem('sar_stv')||'{}')}catch(e){window.stv={}}stApply();try{renderIssues()}catch(e){}}}
