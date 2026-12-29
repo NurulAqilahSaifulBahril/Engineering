@@ -39,7 +39,10 @@ const setCookie = (req, res, value, maxAgeSec) => res.setHeader('Set-Cookie', `$
 // as { open:true }; a hosted copy (Railway) always needs a signed-in user.
 async function who(req) {
   try {
-    if (!auth || await auth.open()) return local(req) ? { open: true } : null;
+    // Localhost is the trusted desktop workflow: keep it signed in across restarts and code edits.
+    // Hosted access still requires the normal WhatsApp sign-in.
+    if (local(req)) return { open: true };
+    if (!auth || await auth.open()) return null;
     return await auth.check(cookieOf(req));
   } catch { return null; }
 }
